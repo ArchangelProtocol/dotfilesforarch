@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# rice-switch — lossless switching between dotfile rices.
+#
+# Usage:
+#   rice-switch save <name>   snapshot current active configs as <name>
+#   rice-switch use  <name>   restore <name> (auto-snapshots current state first)
+#   rice-switch list          list saved profiles
+#   rice-switch status        show current shell and profile state
+#   rice-switch link          hard-reset this rice from ~/.dotfiles/install.sh
+#
+# Snapshots live in ~/.rice-profiles/<name>/ and preserve symlinks.
+
+set -euo pipefail
+
+DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
+SNAP_ROOT="${SNAP_ROOT:-$HOME/.rice-profiles}"
+
+# Union of paths managed by this rice and by gh0stzk/dotfiles RiceInstaller.
+MANAGED=(
+    .config/waybar .config/hypr .config/rofi .config/kitty
+    .config/gtk-3.0 .config/bspwm .config/polybar .config/picom
+    .config/sxhkd .config/dunst .config/alacritty .config/cava
+    .config/ghostty .config/clipcat .config/eww .config/jgmenu
+    .config/geany .config/ncmpcpp .config/yazi .config/zsh
+    .config/mpd .config/mpv .config/paru .config/st .config/zathura
+    .config/systemd .config/nvim
+    .icons .zshrc .gtkrc-2.0 .bashrc
+)
+
+die() { printf 'rice-switch: %s\n' "$*" >&2; exit 1; }
+
+current_shell() { getent passwd "$USER" | cut -d: -f7; }
+
+save_profile() {
+    local name="$1"
+    [[ "$name" =~ ^[a-zA-Z0-9._-]+$ ]] || die "invalid profile name '$name'"
+    local dst="$SNAP_ROOT/$name" tmp="$SNAP_ROOT/.tmp.$$"
+    mkdir -p "$tmp"
+    local p
+    for p in "${MANAGED[@]}"; do
+        if [[ -e "$HOME/$p" || -L "$HOME/$p" ]]; then
+            mkdir -p "$tmp/$(dirname "$p")"
+            cp -a "$HOME/$p" "$tmp/$p"
+        fi
+    done
+    current_shell > "$tmp/.shell"
+    date -Is > "$tmp/.saved-at"
+    rm -rf -- "$dst"
+    mv -- "$tmp" "$dst"
+    printf 'Saved profile  %-20s -> %s\n' "$name" "$dst"
+}
+
+restore_profile() {
+    local name="$1"
+    local src="$SNAP_ROOT/$name"
+    [[ -d "$src" ]] || die "no profile '$name' (run: rice-switch list)"
+
+    # Safety net: never destroy the current state without preserving it first.
+    save_profile "auto-before-$name" >/dev/null
+
+    local p target
+    for p in "${MANAGED[@]}"; do
+        target="$HOME/$p"
+        if [[ -e "$src/$p" || -L "$src/$p" ]]; then
+            rm -rf -- "$target"
+            mkdir -p "$(dirname "$target")"
+            cp -a "$src/$p" "$target"
+        elif [[ -e "$target" || -L "$target" ]]; then
+            rm -rf -- "$target"
+        fi
+    done
+
+    local want_shell cur_shell
+    want_shell="$(cat "$src/.shell" 2>/dev/null || true)"
+    cur_shell="$(current_shell)"
+    if [[ -n "$want_shell" && "$want_shell" != "$cur_shell" ]]; then
+        if chsh -s "$want_shell" >/dev/null 2>&1; then
+            printf 'Login shell: %s -> %s\n' "$cur_shell" "$want_shell"
+        else
+            printf 'To restore your login shell (%s -> %s), run:\n  chsh -s %s\n' \
+                "$cur_shell" "$want_shell" "$want_shell"
+        fi
+    fi
+
+    printf 'Restored profile: %s\n' "$name"
+    case "$name" in
+        gruvbox)
+            if pgrep -x Hyprland >/dev/null 2>&1; then
+                pkill -x waybar 2>/dev/null || true
+                setsid -f waybar >/dev/null 2>&1 || true
+                printf 'Waybar reloaded. Open a new terminal for the cyberpunk Bash prompt.\n'
+            else
+                printf 'Log out and select Hyprland at your display manager, then press Super+R for Waybar.\n'
+            fi
+            ;;
+        *)
+            printf 'Log out and select BSPWM (or the target WM) at your display manager for the full switch.\n'
+            ;;
+    esac
+}
+
+case "${1:-}" in
+    save)   [[ $# -eq 2 ]] || die 'usage: rice-switch save <name>'; save_profile "$2" ;;
+    use)    [[ $# -eq 2 ]] || die 'usage: rice-switch use <name>'; restore_profile "$2" ;;
+    link)   exec bash "$DOTFILES/install.sh" ;;
+    list)
+        if [[ -d "$SNAP_ROOT" ]]; then
+            for d in "$SNAP_ROOT"/*/; do
+                [[ -d "$d" ]] || continue
+                printf '%-24s %s\n' "$(basename "$d")" "$(cat "$d/.saved-at" 2>/dev/null || echo unknown)"
+            done
+        else
+            printf 'No saved profiles yet.\n'
+        fi
+        ;;
+    status)
+        printf 'Login shell: %s\n' "$(current_shell)"
+        printf 'Dotfiles:    %s\n' "$DOTFILES"
+        printf 'Snapshots:   %s\n' "$SNAP_ROOT"
+        for p in .config/waybar .config/hypr .config/rofi .config/kitty .bashrc; do
+            if [[ -L "$HOME/$p" ]]; then
+                printf '  %-20s symlink -> %s\n' "$p" "$(readlink "$HOME/$p")"
+            elif [[ -d "$HOME/$p" ]]; then
+                printf '  %-20s directory\n' "$p"
+            elif [[ -f "$HOME/$p" ]]; then
+                printf '  %-20s file\n' "$p"
+            else
+                printf '  %-20s (missing)\n' "$p"
+            fi
+        done
+        ;;
+    *)      sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' ; exit 1 ;;
+esac

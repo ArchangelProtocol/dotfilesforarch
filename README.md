@@ -76,6 +76,34 @@ cd ~/.dotfiles
 
 `install.sh` symlinks each config into `~/.config` and backs up any existing non-symlink file/directory to `~/.dotfiles-backup/` before replacing it. Reload Waybar with `Super + R` (or `~/.config/waybar/scripts/launch.sh`) and open a new terminal for the Bash prompt.
 
+## Switching to another rice (and back without hiccups)
+
+`rice-switch` snapshots your active configs (including symlinks) and your login shell, then restores them on demand. Every `use` automatically snapshots the current state first, so you can never lose configs by switching.
+
+```bash
+# 1. Save this rice before trying another one
+rice-switch save gruvbox
+
+# 2. Run the other rice's installer (follow its README)
+#    e.g. gh0stzk/dotfiles: https://github.com/gh0stzk/dotfiles#-installation
+
+# 3. Save the other rice once installed
+rice-switch save gh0stzk
+
+# 4. Switch back and forth any time
+rice-switch use gruvbox     # back to this rice
+rice-switch use gh0stzk     # back to gh0stzk
+
+rice-switch list            # show saved profiles
+rice-switch status          # show current shell + linked paths
+rice-switch link            # hard-reset this rice from ~/.dotfiles/install.sh
+```
+
+Notes:
+- `gh0stzk/dotfiles` is a **BSPWM/X11** environment and its `RiceInstaller` changes your login shell to `zsh`. `rice-switch use gruvbox` restores both the configs and `bash` as your login shell (`chsh -s /usr/bin/bash` if it prompts for a password).
+- Switching window managers requires logging out and picking the right WM in your display manager. Within Hyprland, `rice-switch use gruvbox` reloads Waybar automatically.
+- Snapshots are stored in `~/.rice-profiles/<name>/`; the installer's own backup is in `~/.RiceBackup/<timestamp>/`, and `install.sh` backups are in `~/.dotfiles-backup/<timestamp>/`.
+
 ## Customization
 
 - Palette: `.config/waybar/colors/gruvbox-material.css` and `.config/rofi/launchers/type-2/colors/gruvbox-material.rasi`

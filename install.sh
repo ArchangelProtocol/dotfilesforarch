@@ -29,5 +29,6 @@ link "$DOTFILES/.config/rofi"   "$HOME/.config/rofi"
 link "$DOTFILES/.config/kitty"  "$HOME/.config/kitty"
 link "$DOTFILES/.config/hypr"   "$HOME/.config/hypr"
 link "$DOTFILES/.bashrc"        "$HOME/.bashrc"
+link "$DOTFILES/rice-switch"    "$HOME/.local/bin/rice-switch"
 
 echo "Done. Reload Waybar with Super+R and open a new terminal."
