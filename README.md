@@ -55,7 +55,7 @@ systemctl --user enable --now pipewire pipewire-pulse wireplumber
 5. Clone and symlink the dotfiles:
 
 ```bash
-git clone https://github.com/eliasslind/dotfiles.git ~/.dotfiles
+git clone https://github.com/eliasslind/dotfilesforarch.git ~/.dotfiles
 cd ~/.dotfiles
 ./install.sh
 ```
@@ -69,7 +69,7 @@ cd ~/.dotfiles
 ## Install (on an existing machine)
 
 ```bash
-git clone https://github.com/eliasslind/dotfiles.git ~/.dotfiles
+git clone https://github.com/eliasslind/dotfilesforarch.git ~/.dotfiles
 cd ~/.dotfiles
 ./install.sh
 ```
