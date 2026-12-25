@@ -1,0 +1,113 @@
+{
+    "layer": "top",
+    "width": 1000,
+    "height": 48,
+
+    "modules-left": [
+        "pulseaudio",
+        "cava"
+    ],
+    "modules-center": [
+        "clock",
+        "clock#right",
+        "hyprland/workspaces"
+    ],
+    "modules-right": [
+        "custom/date",
+        "network",
+        "cpu",
+        "memory"
+    ],
+
+    "clock": {
+        "format": "{:%H}"
+    },
+    "clock#right": {
+        "format": ":{:%M}"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "all-outputs": true
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "󰊓 {volume}%",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "headphone": "󰄛",
+            "hands-free": "󰂑",
+            "headset": "󰂑",
+            "phone": "",
+            "phone-muted": "󰝟",
+            "portable": "",
+            "car": "",
+            "default": [
+                "󰖀",
+                "󰕾"
+            ]
+        },
+        "on-click": "/home/elias/.config/waybar/scripts/volume-popup.py",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    },
+
+    "cava": {
+        "method": "pipewire",
+        "source": "auto",
+        "autosens": 0,
+        "sensitivity": 45,
+        "monstercat": true,
+        "noise_reduction": 0.85,
+        "bars": 6,
+        "framerate": 24,
+        "lower_cutoff_freq": 50,
+        "higher_cutoff_freq": 10000,
+        "input_delay": 2,
+        "hide_on_silence": false,
+        "format_silent": "▁▁▁▁▁▁",
+        "format-icons": [
+            "▁",
+            "▂",
+            "▃",
+            "▄",
+            "▅",
+            "▆",
+            "▇",
+            "█"
+        ],
+        "actions": {
+            "on-click-right": "mode"
+        }
+    },
+
+    "custom/date": {
+        "exec": "date '+%a %d %b'",
+        "interval": 3600,
+        "format": "{}",
+        "tooltip": true
+    },
+
+    "network": {
+        "format-wifi": "󰤨",
+        "format-ethernet": "󰞋",
+        "format-disconnected": "󰤫",
+        "tooltip-format-wifi": "{essid} · {ipaddr}",
+        "tooltip-format-ethernet": "{ifname} · {ipaddr}",
+        "tooltip-format-disconnected": "Disconnected"
+    },
+
+    "cpu": {
+        "format": "󰻠 {usage}%",
+        "interval": 1500,
+        "tooltip-format": "CPU {usage}%"
+    },
+
+    "memory": {
+        "format": "󰅐 {percentage}%",
+        "interval": 3000,
+        "tooltip-format": "Memory {used}/{total} ({percentage}%)"
+    }
+}

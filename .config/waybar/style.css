@@ -1,0 +1,165 @@
+/* Gruvbox Material floating pill — minimal Waybar stylesheet */
+@import "colors/gruvbox-material.css";
+
+@define-color bar_border rgba(212, 190, 152, 0.12);
+@define-color pill_bg @bg4;
+@define-color pill_bg_hover @bg3;
+
+/* Base */
+* {
+    all: unset;
+    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
+    font-size: 11px;
+}
+
+window#waybar {
+    background-color: transparent;
+    color: @fg;
+}
+
+/* Rounded pill lives on the inner box so the layer surface stays transparent
+   at the corners (avoids a black rectangular backdrop in Hyprland). */
+window#waybar > box {
+    background-color: @bg0;
+    border: 1px solid @bar_border;
+    border-radius: 12px;
+    padding: 0 5px;
+}
+
+/* Status pills */
+#pulseaudio,
+#cava,
+#network,
+#cpu,
+#memory,
+#custom-date {
+    background-color: @pill_bg;
+    color: @grey0;
+    font-size: 10px;
+    padding: 1px 10px;
+    border-radius: 12px;
+    margin: 8px 3px;
+    transition: background-color 200ms ease-in-out, color 200ms ease-in-out;
+}
+
+#pulseaudio:hover,
+#network:hover,
+#cpu:hover,
+#memory:hover {
+    background-color: @pill_bg_hover;
+    color: @fg;
+}
+
+/* Gruvbox Material module accents */
+#pulseaudio {
+    color: @aqua;
+}
+
+#pulseaudio.muted,
+#pulseaudio.muted:hover {
+    color: @red;
+}
+
+#cava {
+    color: @aqua;
+    font-size: 9px;
+    min-width: 72px;
+    letter-spacing: 1px;
+}
+
+#custom-date {
+    color: @grey0;
+}
+
+#network {
+    color: @blue;
+}
+
+#network.disconnected,
+#network.disconnected:hover {
+    color: @red;
+}
+
+#cpu {
+    color: @orange;
+}
+
+#memory {
+    color: @purple;
+}
+
+/* Split clock: hours in cream, :minutes in yellow */
+#clock,
+#clock.right {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 1px;
+    margin: 0 1px;
+}
+
+#clock {
+    color: @fg;
+}
+
+#clock.right {
+    color: @yellow;
+    margin-right: 10px;
+}
+
+/* Workspace indicators */
+#workspaces {
+    background-color: @pill_bg;
+    border-radius: 12px;
+    padding: 1px 4px;
+    margin: 8px 0;
+}
+
+#workspaces button {
+    background-color: transparent;
+    color: @grey1;
+    padding: 0 7px;
+    margin: 2px 1px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background-color 150ms ease-in-out, color 150ms ease-in-out;
+}
+
+#workspaces button:hover {
+    background-color: @pill_bg_hover;
+    color: @fg;
+}
+
+#workspaces button.visible {
+    background-color: @pill_bg_hover;
+    color: @grey0;
+}
+
+#workspaces button.active,
+#workspaces button.active:hover {
+    background-color: @blue;
+    color: @bg0;
+    transition: none;
+}
+
+#workspaces button.urgent,
+#workspaces button.urgent:hover {
+    background-color: @red;
+    color: @bg0;
+    transition: none;
+}
+
+/* Tooltips */
+tooltip {
+    background-color: @bg1;
+    border: 1px solid @pill_bg_hover;
+    border-radius: 12px;
+    color: @fg;
+    padding: 4px 8px;
+}
+
+tooltip * {
+    background-color: transparent;
+    color: @fg;
+    padding: 0;
+}
