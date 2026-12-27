@@ -55,21 +55,21 @@ systemctl --user enable --now pipewire pipewire-pulse wireplumber
 5. Clone and symlink the dotfiles:
 
 ```bash
-git clone https://github.com/eliasslind/dotfilesforarch.git ~/.dotfiles
+git clone <repo-url> ~/.dotfiles
 cd ~/.dotfiles
 ./install.sh
 ```
 
 6. Launch Waybar with `Super + R` (or `~/.config/waybar/scripts/launch.sh`), and `Super + D` for Rofi. Open a new Kitty window for the cyberpunk Bash prompt.
 
-> **Note:** `binds.lua`, `config.jsonc`, and `volume-popup.py` reference `/home/elias/...`. If your fresh install uses a different username, replace `/home/elias` with your home directory (e.g. `sed -i "s|/home/elias|$HOME|g" ~/.dotfiles/.config/hypr/modules/binds.lua ~/.dotfiles/.config/waybar/config.jsonc`), then run `./install.sh` again.
+> **Note:** `binds.lua`, `config.jsonc`, and `volume-popup.py` contain absolute `/home/<user>/...` paths. If your fresh install uses a different username, replace them with your home directory (e.g. `sed -i "s|/home/[^/]*|$HOME|g" ~/.dotfiles/.config/hypr/modules/binds.lua ~/.dotfiles/.config/waybar/config.jsonc`), then run `./install.sh` again.
 >
 > Waybar is not auto-started by `autostart.lua`; to start it on Hyprland launch, uncomment `hl.exec_cmd("waybar")` in `~/.config/hypr/modules/autostart.lua`.
 
 ## Install (on an existing machine)
 
 ```bash
-git clone https://github.com/eliasslind/dotfilesforarch.git ~/.dotfiles
+git clone <repo-url> ~/.dotfiles
 cd ~/.dotfiles
 ./install.sh
 ```
