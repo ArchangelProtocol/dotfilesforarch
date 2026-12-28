@@ -1,113 +1,317 @@
-{
-    "layer": "top",
-    "width": 1000,
-    "height": 48,
-
-    "modules-left": [
-        "pulseaudio",
-        "cava"
-    ],
-    "modules-center": [
-        "clock",
-        "clock#right",
-        "hyprland/workspaces"
-    ],
-    "modules-right": [
-        "custom/date",
-        "network",
-        "cpu",
-        "memory"
-    ],
-
-    "clock": {
-        "format": "{:%H}"
-    },
-    "clock#right": {
-        "format": ":{:%M}"
-    },
-
-    "hyprland/workspaces": {
-        "format": "{id}",
-        "all-outputs": true
-    },
-
-    "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-bluetooth": "󰊓 {volume}%",
-        "format-muted": "󰝟",
-        "format-icons": {
-            "headphone": "󰄛",
-            "hands-free": "󰂑",
-            "headset": "󰂑",
-            "phone": "",
-            "phone-muted": "󰝟",
-            "portable": "",
-            "car": "",
-            "default": [
-                "󰖀",
-                "󰕾"
-            ]
-        },
-        "on-click": "/home/elias/.config/waybar/scripts/volume-popup.py",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
-        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-    },
-
-    "cava": {
-        "method": "pipewire",
-        "source": "auto",
-        "autosens": 0,
-        "sensitivity": 45,
-        "monstercat": true,
-        "noise_reduction": 0.85,
-        "bars": 6,
-        "framerate": 24,
-        "lower_cutoff_freq": 50,
-        "higher_cutoff_freq": 10000,
-        "input_delay": 2,
-        "hide_on_silence": false,
-        "format_silent": "▁▁▁▁▁▁",
-        "format-icons": [
-            "▁",
-            "▂",
-            "▃",
-            "▄",
-            "▅",
-            "▆",
-            "▇",
-            "█"
+// Two bars: a full one for the landscape monitors, a compact one for the rotated monitor.
+[
+    {
+        "output": [
+            "!HDMI-A-1",
+            "*"
         ],
-        "actions": {
-            "on-click-right": "mode"
-        }
+        "layer": "top",
+        "position": "top",
+        "height": 38,
+        "margin-top": 8,
+        "margin-left": 14,
+        "margin-right": 14,
+        "spacing": 0,
+        "custom/menu": {
+            "format": "",
+            "tooltip-format": "Launcher (Super+D)",
+            "on-click": "/home/elias/.config/rofi/launchers/type-2/launcher.sh",
+            "on-click-right": "/home/elias/.config/rofi/scripts/keybinds.sh"
+        },
+        "hyprland/workspaces": {
+            "format": "{id}",
+            "all-outputs": false,
+            "sort-by": "number"
+        },
+        "hyprland/window": {
+            "format": "{title}",
+            "max-length": 45,
+            "separate-outputs": true,
+            "rewrite": {
+                "": "// idle"
+            }
+        },
+        "clock": {
+            "format": "{:%H:%M  //  %a %d.%m}",
+            "tooltip-format": "<tt>{calendar}</tt>",
+            "calendar": {
+                "mode": "month",
+                "weeks-pos": "left",
+                "format": {
+                    "months": "<span color='#ff0055'><b>{}</b></span>",
+                    "weekdays": "<span color='#00e5ff'>{}</span>",
+                    "weeks": "<span color='#9d8fc0'>{}</span>",
+                    "today": "<span color='#fffc58'><b><u>{}</u></b></span>"
+                }
+            }
+        },
+        "mpris": {
+            "format": "{status_icon} {dynamic}",
+            "dynamic-order": [
+                "title",
+                "artist"
+            ],
+            "dynamic-len": 32,
+            "status-icons": {
+                "playing": "",
+                "paused": ""
+            },
+            "tooltip-format": "{player}: {title} - {artist}"
+        },
+        "tray": {
+            "icon-size": 15,
+            "spacing": 8
+        },
+        "pulseaudio": {
+            "format": "{icon} {volume}%",
+            "format-muted": " MUTE",
+            "format-icons": {
+                "headphone": "󰋋",
+                "headset": "󰋎",
+                "default": [
+                    "",
+                    "",
+                    ""
+                ]
+            },
+            "on-click": "/home/elias/.config/waybar/scripts/volume-popup.py",
+            "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+            "on-click-middle": "pavucontrol",
+            "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+            "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+        },
+        "network": {
+            "interval": 3,
+            "format-wifi": " {bandwidthDownBytes}",
+            "format-ethernet": "󰈀 {bandwidthDownBytes}",
+            "format-disconnected": "󰈂 OFFLINE",
+            "tooltip-format-wifi": "{essid}  {ipaddr}\nup {bandwidthUpBytes}  down {bandwidthDownBytes}",
+            "tooltip-format-ethernet": "{ifname}  {ipaddr}\nup {bandwidthUpBytes}  down {bandwidthDownBytes}"
+        },
+        "cpu": {
+            "format": " {usage}%",
+            "interval": 3,
+            "states": {
+                "critical": 90
+            },
+            "on-click": "kitty --class btop -e btop"
+        },
+        "memory": {
+            "format": "󰍛 {percentage}%",
+            "interval": 5,
+            "states": {
+                "critical": 90
+            },
+            "tooltip-format": "{used:0.1f} / {total:0.1f} GiB",
+            "on-click": "kitty --class btop -e btop"
+        },
+        "custom/notify": {
+            "exec": "/home/elias/.config/waybar/scripts/notify.sh",
+            "return-type": "json",
+            "interval": 5,
+            "signal": 8,
+            "on-click": "/home/elias/.config/waybar/scripts/notify.sh toggle"
+        },
+        "custom/power": {
+            "format": "",
+            "tooltip-format": "Power menu (Super+X)",
+            "on-click": "/home/elias/.config/rofi/scripts/powermenu.sh"
+        },
+        "cava": {
+            "method": "pipewire",
+            "source": "auto",
+            "bars": 8,
+            "framerate": 30,
+            "autosens": 1,
+            "stereo": false,
+            "bar_delimiter": 0,
+            "input_delay": 2,
+            "format-icons": [
+                "▁",
+                "▂",
+                "▃",
+                "▄",
+                "▅",
+                "▆",
+                "▇",
+                "█"
+            ],
+            "actions": {
+                "on-click-right": "mode"
+            }
+        },
+        "modules-left": [
+            "custom/menu",
+            "hyprland/workspaces",
+            "hyprland/window"
+        ],
+        "modules-center": [
+            "cava",
+            "clock",
+            "mpris"
+        ],
+        "modules-right": [
+            "tray",
+            "pulseaudio",
+            "network",
+            "cpu",
+            "memory",
+            "custom/notify",
+            "custom/power"
+        ]
     },
-
-    "custom/date": {
-        "exec": "date '+%a %d %b'",
-        "interval": 3600,
-        "format": "{}",
-        "tooltip": true
-    },
-
-    "network": {
-        "format-wifi": "󰤨",
-        "format-ethernet": "󰞋",
-        "format-disconnected": "󰤫",
-        "tooltip-format-wifi": "{essid} · {ipaddr}",
-        "tooltip-format-ethernet": "{ifname} · {ipaddr}",
-        "tooltip-format-disconnected": "Disconnected"
-    },
-
-    "cpu": {
-        "format": "󰻠 {usage}%",
-        "interval": 1500,
-        "tooltip-format": "CPU {usage}%"
-    },
-
-    "memory": {
-        "format": "󰅐 {percentage}%",
-        "interval": 3000,
-        "tooltip-format": "Memory {used}/{total} ({percentage}%)"
+    {
+        "output": [
+            "HDMI-A-1"
+        ],
+        "layer": "top",
+        "position": "top",
+        "height": 38,
+        "margin-top": 8,
+        "margin-left": 14,
+        "margin-right": 14,
+        "spacing": 0,
+        "custom/menu": {
+            "format": "",
+            "tooltip-format": "Launcher (Super+D)",
+            "on-click": "/home/elias/.config/rofi/launchers/type-2/launcher.sh",
+            "on-click-right": "/home/elias/.config/rofi/scripts/keybinds.sh"
+        },
+        "hyprland/workspaces": {
+            "format": "{id}",
+            "all-outputs": false,
+            "sort-by": "number"
+        },
+        "hyprland/window": {
+            "format": "{title}",
+            "max-length": 45,
+            "separate-outputs": true,
+            "rewrite": {
+                "": "// idle"
+            }
+        },
+        "clock": {
+            "format": "{:%H:%M  //  %a %d.%m}",
+            "tooltip-format": "<tt>{calendar}</tt>",
+            "calendar": {
+                "mode": "month",
+                "weeks-pos": "left",
+                "format": {
+                    "months": "<span color='#ff0055'><b>{}</b></span>",
+                    "weekdays": "<span color='#00e5ff'>{}</span>",
+                    "weeks": "<span color='#9d8fc0'>{}</span>",
+                    "today": "<span color='#fffc58'><b><u>{}</u></b></span>"
+                }
+            }
+        },
+        "mpris": {
+            "format": "{status_icon} {dynamic}",
+            "dynamic-order": [
+                "title",
+                "artist"
+            ],
+            "dynamic-len": 32,
+            "status-icons": {
+                "playing": "",
+                "paused": ""
+            },
+            "tooltip-format": "{player}: {title} - {artist}"
+        },
+        "tray": {
+            "icon-size": 15,
+            "spacing": 8
+        },
+        "pulseaudio": {
+            "format": "{icon} {volume}%",
+            "format-muted": " MUTE",
+            "format-icons": {
+                "headphone": "󰋋",
+                "headset": "󰋎",
+                "default": [
+                    "",
+                    "",
+                    ""
+                ]
+            },
+            "on-click": "/home/elias/.config/waybar/scripts/volume-popup.py",
+            "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+            "on-click-middle": "pavucontrol",
+            "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+            "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+        },
+        "network": {
+            "interval": 3,
+            "format-wifi": " {bandwidthDownBytes}",
+            "format-ethernet": "󰈀 {bandwidthDownBytes}",
+            "format-disconnected": "󰈂 OFFLINE",
+            "tooltip-format-wifi": "{essid}  {ipaddr}\nup {bandwidthUpBytes}  down {bandwidthDownBytes}",
+            "tooltip-format-ethernet": "{ifname}  {ipaddr}\nup {bandwidthUpBytes}  down {bandwidthDownBytes}"
+        },
+        "cpu": {
+            "format": " {usage}%",
+            "interval": 3,
+            "states": {
+                "critical": 90
+            },
+            "on-click": "kitty --class btop -e btop"
+        },
+        "memory": {
+            "format": "󰍛 {percentage}%",
+            "interval": 5,
+            "states": {
+                "critical": 90
+            },
+            "tooltip-format": "{used:0.1f} / {total:0.1f} GiB",
+            "on-click": "kitty --class btop -e btop"
+        },
+        "custom/notify": {
+            "exec": "/home/elias/.config/waybar/scripts/notify.sh",
+            "return-type": "json",
+            "interval": 5,
+            "signal": 8,
+            "on-click": "/home/elias/.config/waybar/scripts/notify.sh toggle"
+        },
+        "custom/power": {
+            "format": "",
+            "tooltip-format": "Power menu (Super+X)",
+            "on-click": "/home/elias/.config/rofi/scripts/powermenu.sh"
+        },
+        "cava": {
+            "method": "pipewire",
+            "source": "auto",
+            "bars": 8,
+            "framerate": 30,
+            "autosens": 1,
+            "stereo": false,
+            "bar_delimiter": 0,
+            "input_delay": 2,
+            "format-icons": [
+                "▁",
+                "▂",
+                "▃",
+                "▄",
+                "▅",
+                "▆",
+                "▇",
+                "█"
+            ],
+            "actions": {
+                "on-click-right": "mode"
+            }
+        },
+        "modules-left": [
+            "custom/menu",
+            "hyprland/workspaces"
+        ],
+        "modules-center": [
+            "clock"
+        ],
+        "modules-right": [
+            "pulseaudio",
+            "cpu",
+            "memory",
+            "custom/notify",
+            "custom/power"
+        ]
     }
-}
+]

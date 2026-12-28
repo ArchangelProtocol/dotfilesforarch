@@ -30,3 +30,21 @@ hl.window_rule({
 
     no_focus = true,
 })
+
+-- Small utility windows float in the middle
+hl.window_rule({
+    name  = "float-utilities",
+    match = { class = "^(org.pulseaudio.pavucontrol|lxpolkit|btop|qt6ct)$" },
+    float  = true,
+    center = true,
+})
+
+-- Frosted glass behind the bar, menus and notifications
+for _, ns in ipairs({ "waybar", "rofi", "notifications", "waybar-volume" }) do
+    hl.layer_rule({
+        name  = "blur-" .. ns,
+        match = { namespace = "^" .. ns .. "$" },
+        blur  = true,
+        ignore_alpha = 0.3,
+    })
+end

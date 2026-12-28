@@ -28,6 +28,15 @@ link "$DOTFILES/.config/waybar" "$HOME/.config/waybar"
 link "$DOTFILES/.config/rofi"   "$HOME/.config/rofi"
 link "$DOTFILES/.config/kitty"  "$HOME/.config/kitty"
 link "$DOTFILES/.config/hypr"   "$HOME/.config/hypr"
+for d in dunst fastfetch gtk-3.0 gtk-4.0 qt6ct nvim; do
+    link "$DOTFILES/.config/$d" "$HOME/.config/$d"
+done
+link "$DOTFILES/.config/btop/btop.conf" "$HOME/.config/btop/btop.conf"
+link "$DOTFILES/.config/btop/themes/cyberpunk.theme" "$HOME/.config/btop/themes/cyberpunk.theme"
+link "$DOTFILES/.config/cava/config" "$HOME/.config/cava/config"
+link "$DOTFILES/.config/vesktop/themes/cyberpunk.theme.css" "$HOME/.config/vesktop/themes/cyberpunk.theme.css"
+mkdir -p "$HOME/.config/zsh"
+link "$DOTFILES/.zshrc"         "$HOME/.zshrc"
 link "$DOTFILES/.bashrc"        "$HOME/.bashrc"
 link "$DOTFILES/rice-switch"    "$HOME/.local/bin/rice-switch"
 

@@ -65,3 +65,35 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = tr
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+
+-----------------------------
+---- CYBERPUNK RICE BINDS ----
+-----------------------------
+-- Super+F1 shows every shortcut on screen.
+local rofiScripts = "/home/elias/.config/rofi/scripts/"
+local hyprScripts = "/home/elias/.config/hypr/scripts/"
+
+-- Menus
+hl.bind(mainMod .. " + F1",  hl.dsp.exec_cmd(rofiScripts .. "keybinds.sh"))
+hl.bind(mainMod .. " + X",   hl.dsp.exec_cmd(rofiScripts .. "powermenu.sh"))
+hl.bind(mainMod .. " + C",   hl.dsp.exec_cmd(rofiScripts .. "clipboard.sh"))
+hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(rofiScripts .. "windows.sh"))
+
+-- Apps and tools
+hl.bind(mainMod .. " + B",         hl.dsp.exec_cmd("gtk-launch \"$(xdg-settings get default-web-browser)\""))
+hl.bind(mainMod .. " + Escape",    hl.dsp.exec_cmd("kitty --class btop -e btop"))
+hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd(hyprScripts .. "lock.sh"))
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))
+hl.bind(mainMod .. " + N",         hl.dsp.exec_cmd("dunstctl history-pop"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("dunstctl close-all"))
+
+-- Screenshots (saved to ~/Pictures/Screenshots and copied)
+hl.bind("Print",              hl.dsp.exec_cmd(hyprScripts .. "screenshot.sh area"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(hyprScripts .. "screenshot.sh screen"))
+
+-- Windows
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+for _, d in ipairs({ { "left", -40, 0 }, { "right", 40, 0 }, { "up", 0, -40 }, { "down", 0, 40 } }) do
+    hl.bind(mainMod .. " + SHIFT + " .. d[1], hl.dsp.window.move({ direction = d[1] }))
+    hl.bind(mainMod .. " + CTRL + " .. d[1],  hl.dsp.window.resize({ x = d[2], y = d[3], relative = true }), { repeating = true })
+end

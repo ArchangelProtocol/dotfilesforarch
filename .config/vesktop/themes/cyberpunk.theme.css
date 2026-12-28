@@ -1,0 +1,40 @@
+/**
+ * @name Cyberpunk
+ * @description Neon pink and cyan on near-black, matching the desktop
+ * @author elias
+ */
+:root, .theme-dark, .theme-midnight, .theme-darker, .visual-refresh {
+    --font-primary: "JetBrainsMono Nerd Font Propo", "gg sans", sans-serif !important;
+    --font-display: "JetBrainsMono Nerd Font Propo", "gg sans", sans-serif !important;
+    --background-base-lowest: #07040e !important;
+    --background-base-lower: #0b0714 !important;
+    --background-base-low: #140c22 !important;
+    --background-surface-high: #1c1130 !important;
+    --background-surface-higher: #21143a !important;
+    --background-surface-highest: #2a1848 !important;
+    --chat-background-default: #140c22 !important;
+    --background-primary: #0b0714 !important;
+    --background-secondary: #100a1c !important;
+    --background-secondary-alt: #140c22 !important;
+    --background-tertiary: #07040e !important;
+    --background-floating: #140c22 !important;
+    --channeltextarea-background: #1c1130 !important;
+    --modal-background: #0b0714 !important;
+    --text-default: #eeffff !important;
+    --text-normal: #eeffff !important;
+    --text-muted: #9d8fc0 !important;
+    --text-link: #00e5ff !important;
+    --header-primary: #fffc58 !important;
+    --channels-default: #9d8fc0 !important;
+    --interactive-normal: #b9acd8 !important;
+    --interactive-hover: #00e5ff !important;
+    --interactive-active: #fffc58 !important;
+    --brand-500: #ff0055 !important;
+    --brand-experiment: #ff0055 !important;
+    --border-subtle: #2a1848 !important;
+    --border-normal: #3a2460 !important;
+    --scrollbar-thin-thumb: #ff0055 !important;
+    --scrollbar-auto-thumb: #ff0055 !important;
+    --scrollbar-auto-track: #0b0714 !important;
+}
+::selection { background: #ff0055; color: #0b0714; }

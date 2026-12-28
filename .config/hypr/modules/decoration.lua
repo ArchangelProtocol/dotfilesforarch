@@ -6,14 +6,14 @@
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
     general = {
-        gaps_in  = 8,
-        gaps_out = 20,
+        gaps_in  = 6,
+        gaps_out = 14,
 
-        border_size = 1,
+        border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)" } },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = { "rgba(00e5ffff)", "rgba(d57bffff)", "rgba(ff0055ff)" }, angle = 45 },
+            inactive_border = "rgba(3a2460cc)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -24,25 +24,27 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 15,
+        rounding       = 4,
         rounding_power = 1,
 
         -- Change transparency of focused and unfocused windows
-        active_opacity   = 0.97,
-        inactive_opacity = 0.97,
+        active_opacity   = 1.0,
+        inactive_opacity = 0.94,
 
         shadow = {
             enabled      = true,
-            range        = 10,
-            render_power = 4,
-            color        = 0xee010101,
+            range        = 22,
+            render_power = 3,
+            color          = "rgba(ff005566)", -- neon pink halo on the focused window
+            color_inactive = "rgba(05030a99)",
         },
 
         blur = {
             enabled   = true,
-            size      = 15,
-            passes    = 1,
-            vibrancy  = 0,
+            size      = 6,
+            passes    = 3,
+            vibrancy  = 0.25,
+            noise     = 0.02,
         },
     },
 

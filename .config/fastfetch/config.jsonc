@@ -1,0 +1,78 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "source": "arch_small",
+    "color": {
+      "1": "38;2;255;0;85",
+      "2": "38;2;0;229;255"
+    },
+    "padding": {
+      "top": 2,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": "  "
+  },
+  "modules": [
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[1;38;2;255;0;85m// SYSTEM ONLINE \u001b[38;2;157;143;192m---------------------"
+    },
+    {
+      "type": "os",
+      "key": "  OS    ",
+      "keyColor": "38;2;0;229;255"
+    },
+    {
+      "type": "kernel",
+      "key": "  KERNEL",
+      "keyColor": "38;2;0;229;255"
+    },
+    {
+      "type": "wm",
+      "key": "  WM    ",
+      "keyColor": "38;2;213;123;255"
+    },
+    {
+      "type": "shell",
+      "key": "  SHELL ",
+      "keyColor": "38;2;213;123;255"
+    },
+    {
+      "type": "cpu",
+      "key": "  CPU   ",
+      "keyColor": "38;2;255;252;88",
+      "format": "{name}"
+    },
+    {
+      "type": "gpu",
+      "key": "  GPU   ",
+      "keyColor": "38;2;255;252;88",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "󰍛  MEMORY",
+      "keyColor": "38;2;0;255;156"
+    },
+    {
+      "type": "disk",
+      "key": "  DISK  ",
+      "keyColor": "38;2;0;255;156",
+      "folders": "/"
+    },
+    {
+      "type": "uptime",
+      "key": "  UPTIME",
+      "keyColor": "38;2;255;0;85"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;157;143;192m-------------------------------------"
+    },
+    "break"
+  ]
+}

@@ -1,0 +1,6 @@
+* {
+    bg: #0b0714E6; panel: #2a1848B3; fg: #eeffff; dim: #9d8fc0;
+    pink: #ff0055; cyan: #00e5ff; yellow: #fffc58; violet: #d57bff;
+    font: "JetBrainsMono Nerd Font Propo 12";
+    background-color: transparent; text-color: @fg;
+}

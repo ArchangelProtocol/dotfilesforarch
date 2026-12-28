@@ -1,0 +1,24 @@
+/* Cyberpunk palette for GTK apps (used by adw-gtk3 and libadwaita) */
+@define-color accent_color #00e5ff;
+@define-color accent_bg_color #ff0055;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #0b0714;
+@define-color window_fg_color #eeffff;
+@define-color view_bg_color #100a1c;
+@define-color view_fg_color #eeffff;
+@define-color headerbar_bg_color #140c22;
+@define-color headerbar_fg_color #eeffff;
+@define-color headerbar_backdrop_color #0b0714;
+@define-color sidebar_bg_color #140c22;
+@define-color sidebar_fg_color #eeffff;
+@define-color sidebar_backdrop_color #100a1c;
+@define-color card_bg_color #1c1130;
+@define-color card_fg_color #eeffff;
+@define-color popover_bg_color #1c1130;
+@define-color popover_fg_color #eeffff;
+@define-color dialog_bg_color #140c22;
+@define-color dialog_fg_color #eeffff;
+@define-color destructive_bg_color #ff0055;
+@define-color warning_color #fffc58;
+@define-color success_color #00ff9c;
+@define-color error_color #ff4081;

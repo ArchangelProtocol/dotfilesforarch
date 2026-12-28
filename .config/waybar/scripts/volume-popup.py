@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gruvbox Material volume slider popup for Waybar, using wpctl + gtk-layer-shell."""
+"""Cyberpunk volume slider popup for Waybar, using wpctl + gtk-layer-shell."""
 
 import os
 import re
@@ -19,9 +19,9 @@ PIDFILE = f"/run/user/{os.getuid()}/waybar-volume-popup.pid"
 
 CSS = """
 window {
-    background-color: #1d2021;
-    border: 1px solid rgba(212, 190, 152, 0.14);
-    border-radius: 12px;
+    background-color: rgba(11, 7, 20, 0.92);
+    border: 1px solid #00e5ff;
+    border-radius: 2px;
 }
 box {
     margin: 10px 14px;
@@ -29,44 +29,44 @@ box {
 label {
     font-family: "JetBrainsMono Nerd Font Propo", monospace;
     font-size: 16px;
-    color: #d4be98;
+    color: #00e5ff;
 }
 scale {
     min-width: 200px;
 }
 scale trough {
-    background-color: #2f3436;
-    border-radius: 12px;
+    background-color: #2a1848;
+    border-radius: 2px;
     min-height: 8px;
 }
 scale highlight {
-    background-color: #7daea3;
-    border-radius: 12px;
+    background-color: #ff0055;
+    border-radius: 2px;
     min-height: 8px;
 }
 scale slider {
-    background-color: #d4be98;
-    border-radius: 12px;
+    background-color: #00e5ff;
+    border-radius: 2px;
     min-width: 16px;
     min-height: 16px;
     margin: -4px;
 }
 button {
-    background-color: #2f3436;
+    background-color: #2a1848;
     background-image: none;
     border: none;
     box-shadow: none;
-    border-radius: 12px;
+    border-radius: 2px;
     padding: 4px 10px;
     font-family: "JetBrainsMono Nerd Font Propo", monospace;
     font-size: 14px;
-    color: #d4be98;
+    color: #00e5ff;
 }
 button label {
-    color: #d4be98;
+    color: #00e5ff;
 }
 button:hover {
-    background-color: #45403d;
+    background-color: #4a2a7a;
 }
 """
 
@@ -114,8 +114,8 @@ class VolumePopup(Gtk.Window):
         GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.BOTTOM, False)
         GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.LEFT, False)
         GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.RIGHT, False)
-        # Bar margin-top (0) + bar height (48) + gap (10)
-        GtkLayerShell.set_margin(self, GtkLayerShell.Edge.TOP, 58)
+        # Bar margin-top (8) + bar height (38) + gap (10)
+        GtkLayerShell.set_margin(self, GtkLayerShell.Edge.TOP, 56)
         GtkLayerShell.set_exclusive_zone(self, -1)
         if hasattr(GtkLayerShell, "set_keyboard_mode"):
             GtkLayerShell.set_keyboard_mode(self, GtkLayerShell.KeyboardMode.EXCLUSIVE)
@@ -161,7 +161,7 @@ class VolumePopup(Gtk.Window):
         self.icon.set_label("󰝟" if muted else ("󰖀" if vol < 25 else "󰕾"))
         self.pct.set_label(f"{vol:3d}%")
         self.mute_btn.set_label("󰝟" if muted else "󰕾")
-        accent = "#ea6962" if muted else "#d4be98"
+        accent = "#ff0055" if muted else "#00e5ff"
         color = Gdk.RGBA()
         color.parse(accent)
         self.icon.override_color(Gtk.StateFlags.NORMAL, color)
