@@ -30,7 +30,7 @@ Super + Backspace         Power menu
 Super + L                 Lock screen
 Super + M                 Log out
 Super + R                 Restart bar
-Print                     Screenshot area
-Super + Print             Screenshot monitor
+Super + A                 Screenshot area
+Super + Shift + A         Screenshot monitor
 Super + F1                This list
 EOF

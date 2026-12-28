@@ -1,0 +1,35 @@
+/* Cyberpunk start page and browser pages. Normal websites are not changed. */
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing"), url("about:blank") {
+  :root { color-scheme: dark !important; background-color: #0b0714 !important; }
+}
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  :root, body {
+    --newtab-background-color: #0b0714 !important;
+    --newtab-background-color-secondary: #140c22 !important;
+    --newtab-text-primary-color: #eeffff !important;
+    --newtab-wordmark-color: #ff0055 !important;
+    --color-accent-primary: #00e5ff !important;
+  }
+  body {
+    /* Neon horizon glow over a faint grid */
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 105%, rgb(255 0 85 / 0.45), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 15% -5%, rgb(0 229 255 / 0.20), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 88% 0%, rgb(213 123 255 / 0.22), transparent 70%),
+      repeating-linear-gradient(0deg, rgb(0 229 255 / 0.09) 0 1px, transparent 1px 56px),
+      repeating-linear-gradient(90deg, rgb(213 123 255 / 0.09) 0 1px, transparent 1px 56px),
+      #0b0714 !important;
+    background-attachment: fixed !important;
+    font-family: "JetBrainsMono Nerd Font Propo", monospace !important;
+  }
+}
+@-moz-document url-prefix("about:preferences"), url-prefix("about:addons"), url-prefix("about:config"), url-prefix("about:neterror"), url-prefix("about:downloads") {
+  :root {
+    color-scheme: dark !important;
+    --background-color-canvas: #0b0714 !important;
+    --background-color-box: #140c22 !important;
+    --color-accent-primary: #00e5ff !important;
+    --color-accent-primary-hover: #ff0055 !important;
+    --focus-outline-color: #00e5ff !important;
+  }
+}

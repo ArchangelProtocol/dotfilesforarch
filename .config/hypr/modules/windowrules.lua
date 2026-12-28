@@ -39,6 +39,13 @@ hl.window_rule({
     center = true,
 })
 
+-- btop needs at least 80x24 characters, so give it a fixed size
+hl.window_rule({
+    name  = "btop-size",
+    match = { class = "^btop$" },
+    size  = "1000 760",
+})
+
 -- Frosted glass behind the bar, menus and notifications
 for _, ns in ipairs({ "waybar", "rofi", "notifications", "waybar-volume" }) do
     hl.layer_rule({

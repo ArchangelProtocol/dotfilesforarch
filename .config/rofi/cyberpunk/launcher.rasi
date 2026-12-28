@@ -1,6 +1,7 @@
 configuration {
     modi: "drun";
     show-icons: true;
+    terminal: "kitty";
     icon-theme: "Papirus-Dark";
     display-drun: "NETRUN";
     drun-display-format: "{name}";

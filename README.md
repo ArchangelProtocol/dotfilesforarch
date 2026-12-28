@@ -11,6 +11,7 @@ Hot pink, neon cyan, acid yellow and violet on near-black, for Hyprland on Arch 
 | Notifications | `.config/dunst` |
 | GTK, Qt, btop, cava, LazyVim | `.config/gtk-*`, `.config/qt6ct`, `.config/btop`, `.config/cava`, `.config/nvim` |
 | Discord theme (for Vesktop) | `.config/vesktop/themes` |
+| LibreWolf theme | `.config/librewolf-theme` |
 
 Press **Super+F1** for the full shortcut list.
 
@@ -35,6 +36,7 @@ cd ~/.dotfiles
   `grep -rl /home/elias ~/.dotfiles --exclude-dir=.git | xargs sed -i "s|/home/elias|$HOME|g"`.
 - **Monitors:** set for three displays in `.config/hypr/hyprland.lua`; the compact bar is tied to `HDMI-A-1` in `.config/waybar/config.jsonc`.
 - **Wallpaper:** not included. The lock screen expects `~/Pictures/wallpapers/cyberpunk.jpg`; set the desktop with `awww img <file>`.
+- **LibreWolf:** not linked by `install.sh`. Copy `chrome/` and `user.js` from `.config/librewolf-theme` into your profile folder (see `about:profiles`).
 - **Vesktop:** an unofficial Discord client, which Discord's terms do not allow.
 
 ## Switching rices

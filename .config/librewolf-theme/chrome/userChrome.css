@@ -1,0 +1,66 @@
+/* Cyberpunk theme for the LibreWolf interface (toolbar, tabs, menus) */
+:root {
+  --cp-bg: #0b0714; --cp-panel: #140c22; --cp-panel2: #2a1848; --cp-fg: #eeffff; --cp-dim: #9d8fc0;
+  --cp-pink: #ff0055; --cp-cyan: #00e5ff; --cp-yellow: #fffc58; --cp-violet: #d57bff;
+}
+:root, #navigator-toolbox, #browser, #sidebar-main, #sidebar-box, panel, menupopup {
+  color-scheme: dark !important;
+  --color-accent-primary: var(--cp-cyan) !important;
+  --focus-outline-color: var(--cp-cyan) !important;
+  --background-color-canvas: var(--cp-bg) !important;
+  --background-color-box: var(--cp-panel) !important;
+  --lwt-accent-color: var(--cp-bg) !important;
+  --toolbox-background-color: var(--cp-bg) !important;
+  --toolbox-background-color-inactive: var(--cp-bg) !important;
+  --toolbox-text-color: var(--cp-dim) !important;
+  --toolbar-background-color: var(--cp-panel) !important;
+  --toolbar-text-color: var(--cp-fg) !important;
+  --toolbarbutton-icon-fill: var(--cp-cyan) !important;
+  --toolbarbutton-icon-fill-attention: var(--cp-yellow) !important;
+  --toolbarbutton-background-color-hover: var(--cp-panel2) !important;
+  --toolbarbutton-background-color-active: #4a2a7a !important;
+  --toolbarbutton-border-radius: 3px !important;
+  --toolbar-field-background-color: #1c1130 !important;
+  --toolbar-field-background-color-focus: var(--cp-bg) !important;
+  --toolbar-field-text-color: var(--cp-fg) !important;
+  --toolbar-field-text-color-focus: var(--cp-cyan) !important;
+  --toolbar-field-border-color: var(--cp-panel2) !important;
+  --toolbar-field-border-color-focus: var(--cp-cyan) !important;
+  --urlbar-border-radius: 3px !important;
+  --urlbar-background-border-radius: 3px !important;
+  --urlbar-inner-border-radius: 2px !important;
+  --urlbar-box-background-color: var(--cp-panel2) !important;
+  --urlbar-box-background-color-hover: #4a2a7a !important;
+  --urlbar-box-text-color: var(--cp-yellow) !important;
+  --urlbarview-background-color-hover: #1c1130 !important;
+  --urlbarview-background-color-selected: var(--cp-panel2) !important;
+  --urlbarview-text-color-selected: var(--cp-yellow) !important;
+  --urlbarview-separator-color: var(--cp-panel2) !important;
+  --tab-border-radius: 3px !important;
+  --tab-background-color-hover: #1c1130 !important;
+  --tab-background-color-selected: var(--cp-panel2) !important;
+  --tab-text-color-selected: var(--cp-yellow) !important;
+  --sidebar-background-color: var(--cp-bg) !important;
+  --sidebar-text-color: var(--cp-fg) !important;
+  --sidebar-border-color: var(--cp-panel2) !important;
+  --panel-background-color: var(--cp-panel) !important;
+  --panel-text-color: var(--cp-fg) !important;
+  --panel-border-color: var(--cp-cyan) !important;
+  --panel-border-radius: 4px !important;
+  --popup-background-color: var(--cp-panel) !important;
+  --popup-border-color: var(--cp-cyan) !important;
+  --popup-border-radius: 4px !important;
+  --chrome-content-separator-color: var(--cp-pink) !important;
+}
+#navigator-toolbox {
+  font-family: "JetBrainsMono Nerd Font Propo", monospace !important;
+  border-bottom: 2px solid var(--cp-pink) !important;
+}
+/* Selected tab: neon line on top, soft glow on the title */
+.tabbrowser-tab[selected] .tab-background { box-shadow: inset 0 2px 0 var(--cp-pink) !important; }
+.tabbrowser-tab[selected] .tab-label { text-shadow: 0 0 8px rgb(255 252 88 / 0.6); }
+#urlbar[focused] > .urlbar-background { box-shadow: 0 0 12px rgb(0 229 255 / 0.45) !important; }
+menupopup menuitem[_moz-menuactive], menupopup menu[_moz-menuactive] {
+  background-color: var(--cp-panel2) !important;
+  color: var(--cp-yellow) !important;
+}

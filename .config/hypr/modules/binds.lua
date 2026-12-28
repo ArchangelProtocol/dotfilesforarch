@@ -89,8 +89,8 @@ hl.bind(mainMod .. " + N",         hl.dsp.exec_cmd("dunstctl history-pop"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("dunstctl close-all"))
 
 -- Screenshots (saved to ~/Pictures/Screenshots and copied)
-hl.bind("Print",              hl.dsp.exec_cmd(hyprScripts .. "screenshot.sh area"))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(hyprScripts .. "screenshot.sh screen"))
+hl.bind(mainMod .. " + A",         hl.dsp.exec_cmd(hyprScripts .. "screenshot.sh area"))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(hyprScripts .. "screenshot.sh screen"))
 
 -- Windows
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
