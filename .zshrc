@@ -10,7 +10,7 @@
 #   └┘ ┴ ┴┴└─└─┘
 export VISUAL="${EDITOR}"
 export EDITOR='geany'
-export BROWSER='firefox'
+export BROWSER='librewolf'
 export FILEMANAGER='thunar'
 export IMGVIEWER='viewnior'
 export HISTORY_IGNORE="(ls|cd|pwd|exit|sudo reboot|history|cd -|cd ..)"
@@ -174,6 +174,9 @@ alias update="paru -Syu --nocombinedupgrade"
 alias grub-update="sudo grub-mkconfig -o /boot/grub/grub.cfg"
 
 alias music="ncmpcpp"
+
+# Open LibreWolf without tying up the terminal: wolf [url]
+wolf() { setsid -f librewolf "$@" >/dev/null 2>&1 }
 
 alias cat="bat --theme=base16"
 alias ls='eza --icons=always --color=always -a'

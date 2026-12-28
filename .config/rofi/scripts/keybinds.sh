@@ -3,20 +3,20 @@
 rofi -dmenu -i -p KEYBINDS -theme "$HOME/.config/rofi/cyberpunk/menu.rasi" \
     -theme-str 'window { width: 760px; } listview { lines: 16; }' >/dev/null <<'EOF'
 Super + Return            Terminal
-Super + D                 App launcher
+Super + Space (or D)      App launcher
 Super + E                 Files
-Super + B                 Browser
+Super + B                 LibreWolf
 Super + W                 Close window
 Super + F                 Fullscreen
 Super + V                 Float / tile window
 Super + P                 Pseudo-tile
 Super + J                 Flip split direction
 Super + Arrows            Move focus
-Super + Shift + Arrows    Move window
-Super + Ctrl + Arrows     Resize window
+Super + Ctrl + Arrows     Move window
+Super + Alt + Arrows      Resize window
 Super + Mouse drag        Move (left) / resize (right)
 Super + 1-0               Go to workspace
-Super + Shift + 1-0       Send window to workspace
+Super + Ctrl + 1-0        Send window to workspace
 Super + Scroll            Next / previous workspace
 Super + S                 Scratchpad
 Super + Shift + S         Send window to scratchpad
@@ -26,7 +26,7 @@ Super + Shift + C         Color picker
 Super + N                 Show last notification
 Super + Shift + N         Dismiss notifications
 Super + Escape            System monitor
-Super + X                 Power menu
+Super + Backspace         Power menu
 Super + L                 Lock screen
 Super + M                 Log out
 Super + R                 Restart bar

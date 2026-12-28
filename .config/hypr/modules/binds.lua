@@ -22,6 +22,7 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("/home/elias/.config/waybar/scripts/launch.sh"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
@@ -33,11 +34,11 @@ hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
 -- Switch workspaces with mainMod + [0-9]
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
+-- Move active window to a workspace with mainMod + CTRL + [0-9]
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
-    hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
+    hl.bind(mainMod .. " + CTRL + " .. key,      hl.dsp.window.move({ workspace = i }))
 end
 
 -- Example special workspace (scratchpad)
@@ -75,12 +76,12 @@ local hyprScripts = "/home/elias/.config/hypr/scripts/"
 
 -- Menus
 hl.bind(mainMod .. " + F1",  hl.dsp.exec_cmd(rofiScripts .. "keybinds.sh"))
-hl.bind(mainMod .. " + X",   hl.dsp.exec_cmd(rofiScripts .. "powermenu.sh"))
+hl.bind(mainMod .. " + BackSpace", hl.dsp.exec_cmd(rofiScripts .. "powermenu.sh"))
 hl.bind(mainMod .. " + C",   hl.dsp.exec_cmd(rofiScripts .. "clipboard.sh"))
 hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(rofiScripts .. "windows.sh"))
 
 -- Apps and tools
-hl.bind(mainMod .. " + B",         hl.dsp.exec_cmd("gtk-launch \"$(xdg-settings get default-web-browser)\""))
+hl.bind(mainMod .. " + B",         hl.dsp.exec_cmd("librewolf"))
 hl.bind(mainMod .. " + Escape",    hl.dsp.exec_cmd("kitty --class btop -e btop"))
 hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd(hyprScripts .. "lock.sh"))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))
@@ -94,6 +95,6 @@ hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(hyprScripts .. "screenshot.sh scr
 -- Windows
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 for _, d in ipairs({ { "left", -40, 0 }, { "right", 40, 0 }, { "up", 0, -40 }, { "down", 0, 40 } }) do
-    hl.bind(mainMod .. " + SHIFT + " .. d[1], hl.dsp.window.move({ direction = d[1] }))
-    hl.bind(mainMod .. " + CTRL + " .. d[1],  hl.dsp.window.resize({ x = d[2], y = d[3], relative = true }), { repeating = true })
+    hl.bind(mainMod .. " + CTRL + " .. d[1],  hl.dsp.window.move({ direction = d[1] }))
+    hl.bind(mainMod .. " + ALT + " .. d[1],   hl.dsp.window.resize({ x = d[2], y = d[3], relative = true }), { repeating = true })
 end
