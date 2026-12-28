@@ -15,8 +15,8 @@
         "custom/menu": {
             "format": "",
             "tooltip-format": "Launcher (Super+Space)",
-            "on-click": "/home/elias/.config/rofi/launchers/type-2/launcher.sh",
-            "on-click-right": "/home/elias/.config/rofi/scripts/keybinds.sh"
+            "on-click": "$HOME/.config/rofi/launchers/type-2/launcher.sh",
+            "on-click-right": "$HOME/.config/rofi/scripts/keybinds.sh"
         },
         "hyprland/workspaces": {
             "format": "{id}",
@@ -74,7 +74,7 @@
                     ""
                 ]
             },
-            "on-click": "/home/elias/.config/waybar/scripts/volume-popup.py",
+            "on-click": "$HOME/.config/waybar/scripts/volume-popup.py",
             "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
             "on-click-middle": "pavucontrol",
             "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
@@ -106,16 +106,16 @@
             "on-click": "kitty --class btop -e btop"
         },
         "custom/notify": {
-            "exec": "/home/elias/.config/waybar/scripts/notify.sh",
+            "exec": "$HOME/.config/waybar/scripts/notify.sh",
             "return-type": "json",
             "interval": 5,
             "signal": 8,
-            "on-click": "/home/elias/.config/waybar/scripts/notify.sh toggle"
+            "on-click": "$HOME/.config/waybar/scripts/notify.sh toggle"
         },
         "custom/power": {
             "format": "",
             "tooltip-format": "Power menu (Super+Backspace)",
-            "on-click": "/home/elias/.config/rofi/scripts/powermenu.sh"
+            "on-click": "$HOME/.config/rofi/scripts/powermenu.sh"
         },
         "cava": {
             "method": "pipewire",
@@ -174,8 +174,8 @@
         "custom/menu": {
             "format": "",
             "tooltip-format": "Launcher (Super+Space)",
-            "on-click": "/home/elias/.config/rofi/launchers/type-2/launcher.sh",
-            "on-click-right": "/home/elias/.config/rofi/scripts/keybinds.sh"
+            "on-click": "$HOME/.config/rofi/launchers/type-2/launcher.sh",
+            "on-click-right": "$HOME/.config/rofi/scripts/keybinds.sh"
         },
         "hyprland/workspaces": {
             "format": "{id}",
@@ -233,7 +233,7 @@
                     ""
                 ]
             },
-            "on-click": "/home/elias/.config/waybar/scripts/volume-popup.py",
+            "on-click": "$HOME/.config/waybar/scripts/volume-popup.py",
             "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
             "on-click-middle": "pavucontrol",
             "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
@@ -265,16 +265,16 @@
             "on-click": "kitty --class btop -e btop"
         },
         "custom/notify": {
-            "exec": "/home/elias/.config/waybar/scripts/notify.sh",
+            "exec": "$HOME/.config/waybar/scripts/notify.sh",
             "return-type": "json",
             "interval": 5,
             "signal": 8,
-            "on-click": "/home/elias/.config/waybar/scripts/notify.sh toggle"
+            "on-click": "$HOME/.config/waybar/scripts/notify.sh toggle"
         },
         "custom/power": {
             "format": "",
             "tooltip-format": "Power menu (Super+Backspace)",
-            "on-click": "/home/elias/.config/rofi/scripts/powermenu.sh"
+            "on-click": "$HOME/.config/rofi/scripts/powermenu.sh"
         },
         "cava": {
             "method": "pipewire",

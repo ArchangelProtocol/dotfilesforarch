@@ -102,7 +102,7 @@ restore_profile() {
 case "${1:-}" in
     save)   [[ $# -eq 2 ]] || die 'usage: rice-switch save <name>'; save_profile "$2" ;;
     use)    [[ $# -eq 2 ]] || die 'usage: rice-switch use <name>'; restore_profile "$2" ;;
-    link)   exec bash "$DOTFILES/install.sh" ;;
+    link)   exec bash "$DOTFILES/install.sh" --no-ask ;;
     list)
         if [[ -d "$SNAP_ROOT" ]]; then
             for d in "$SNAP_ROOT"/*/; do

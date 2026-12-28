@@ -3,6 +3,17 @@
 ------------------
 
 ---- See https://wiki.hypr.land/configuring/core/monitors/
+
+-- A layout saved by `rice-setup monitors` replaces everything below
+local configured, setup = pcall(require, "modules.local_monitors")
+if configured then
+    -- Screens that are not in the layout, such as a projector
+    hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+    for _, rule in ipairs(setup.monitors) do hl.monitor(rule) end
+    for _, rule in ipairs(setup.workspaces) do hl.workspace_rule(rule) end
+    return
+end
+
 -- hyprland-monitors.lua (Hyprland, three monitors)
 -- Layout, left to right:
 --   LEFT (Dell, 60hz) | MIDDLE (Samsung, 165hz) | RIGHT (Dell, rotated)
@@ -69,11 +80,3 @@ hl.workspace_rule({ workspace = "7", monitor = MIDDLE, persistent = true })
 hl.workspace_rule({ workspace = "8",  monitor = RIGHT, persistent = true })
 hl.workspace_rule({ workspace = "9",  monitor = RIGHT, persistent = true })
 hl.workspace_rule({ workspace = "10", monitor = RIGHT, persistent = true })
-
-
---- CURSOR FIX -----
-hl.config({
-    cursor = {
-        no_hardware_cursors = 1,
-    },
-})
