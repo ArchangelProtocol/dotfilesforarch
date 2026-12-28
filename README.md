@@ -35,7 +35,7 @@ cd ~/.dotfiles
 
 - **Paths:** some configs contain `/home/elias/`. For another username, run
   `grep -rl /home/elias ~/.dotfiles --exclude-dir=.git | xargs sed -i "s|/home/elias|$HOME|g"`.
-- **Monitors:** set for three displays in `.config/hypr/hyprland.lua`; the compact bar is tied to `HDMI-A-1` in `.config/waybar/config.jsonc`.
+- **Monitors:** set for three displays in `.config/hypr/hyprland.lua`. To match them by serial instead of port name, create `.config/hypr/modules/local.lua` (ignored by git) that returns `{ LEFT = "desc:...", MIDDLE = "desc:...", RIGHT = "desc:..." }`, using the descriptions from `hyprctl monitors`. The compact bar goes on whichever monitor is rotated.
 - **Wallpaper:** the Cyberpunk one is not included; put yours at `~/Pictures/riceHypr/cyberpunk.jpg`.
 - **LibreWolf:** not linked by `install.sh`. Copy `chrome/` and `user.js` from `.config/librewolf-theme` into your profile folder (see `about:profiles`).
 - **Vesktop:** an unofficial Discord client, which Discord's terms do not allow.

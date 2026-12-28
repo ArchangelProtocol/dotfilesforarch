@@ -5,3 +5,6 @@ __pycache__/
 *.png
 *.swp
 .DS_Store
+
+# Monitor serials, this computer only
+.config/hypr/modules/local.lua

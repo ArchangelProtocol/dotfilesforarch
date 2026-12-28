@@ -5,6 +5,7 @@
   rice use <name>      switch to a rice
   rice reload          re-apply the active rice (after editing its file)
   rice wallpaper       pick a wallpaper for the active rice (Super+Shift+W)
+  rice wallpaper show  put the picked wallpaper on every monitor (runs at login)
   rice new <name>      copy the active rice to a new one you can edit
 
 Rices:     ~/.config/rice/rices/<name>.json   (colors, corners, gaps, wallpaper)
@@ -245,6 +246,8 @@ def main(a):
         use(a[1])
     elif a == ["wallpaper"]:
         pick_wallpaper()
+    elif a == ["wallpaper", "show"]:
+        show_wallpaper(load(current()))
     elif a == ["reload"]:
         use(current())
     elif len(a) == 2 and a[0] == "check":  # render to memory only
