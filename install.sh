@@ -20,10 +20,10 @@ PACKAGES=(
     hyprland xdg-desktop-portal-hyprland hyprlock hyprpicker rofi kitty dunst
     pipewire pipewire-pulse wireplumber gtk-layer-shell python python-gobject ttf-jetbrains-mono-nerd
     papirus-icon-theme adw-gtk-theme qt6ct cliphist wl-clipboard grim slurp jq playerctl brightnessctl
-    pavucontrol thunar lxsession btop cava fastfetch neovim git libnotify
+    pavucontrol thunar lxsession btop cava fastfetch neovim git libnotify awww
     zsh zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search fzf eza bat
 )
-AUR_PACKAGES=(waybar-cava-git awww fzf-tab-git)
+AUR_PACKAGES=(waybar-cava-git fzf-tab-git)
 
 # offer <what> <package...> -- <install command...>: ask, then install the missing ones
 offer() {
