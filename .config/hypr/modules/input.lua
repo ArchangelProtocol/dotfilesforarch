@@ -2,16 +2,23 @@
 ---- INPUT ----
 ---------------
 
+-- Answers from `rice-setup input`, if there are any
+local configured, setup = pcall(require, "modules.local_input")
+if not configured then
+    setup = { kb_layout = "no", kb_options = "", natural_scroll = true, sensitivity = 0 }
+end
+
 hl.config({
     input = {
-        kb_layout  = "no",
+        kb_layout  = setup.kb_layout,
+        kb_options = setup.kb_options,
 
         follow_mouse = 1,
 
-        sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
+        sensitivity = setup.sensitivity, -- -1.0 - 1.0, 0 means no modification.
 
         touchpad = {
-            natural_scroll = true,
+            natural_scroll = setup.natural_scroll,
         },
     },
 })

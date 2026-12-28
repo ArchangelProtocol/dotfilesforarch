@@ -5,7 +5,7 @@
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "thunar"
-local menu        = "/home/elias/.config/rofi/launchers/type-2/launcher.sh"
+local menu        = "$HOME/.config/rofi/launchers/type-2/launcher.sh"
 
 
 ---------------------
@@ -23,7 +23,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("/home/elias/.config/waybar/scripts/launch.sh"))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("$HOME/.config/waybar/scripts/launch.sh"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
@@ -71,15 +71,15 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 ---- CYBERPUNK RICE BINDS ----
 -----------------------------
 -- Super+F1 shows every shortcut on screen.
-local rofiScripts = "/home/elias/.config/rofi/scripts/"
-local hyprScripts = "/home/elias/.config/hypr/scripts/"
+local rofiScripts = "$HOME/.config/rofi/scripts/"
+local hyprScripts = "$HOME/.config/hypr/scripts/"
 
 -- Menus
 hl.bind(mainMod .. " + F1",  hl.dsp.exec_cmd(rofiScripts .. "keybinds.sh"))
 hl.bind(mainMod .. " + BackSpace", hl.dsp.exec_cmd(rofiScripts .. "powermenu.sh"))
 hl.bind(mainMod .. " + C",   hl.dsp.exec_cmd(rofiScripts .. "clipboard.sh"))
 hl.bind(mainMod .. " + T",   hl.dsp.exec_cmd(rofiScripts .. "rices.sh"))
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("/home/elias/.config/rice/rice wallpaper"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("$HOME/.config/rice/rice wallpaper"))
 hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(rofiScripts .. "windows.sh"))
 
 -- Apps and tools

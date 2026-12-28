@@ -19,23 +19,29 @@ Press **Super+F1** for the full shortcut list.
 ## Install
 
 ```bash
-sudo pacman -S --needed hyprland xdg-desktop-portal-hyprland hyprlock hyprpicker rofi kitty dunst \
-  pipewire pipewire-pulse wireplumber gtk-layer-shell python-gobject ttf-jetbrains-mono-nerd \
-  papirus-icon-theme adw-gtk-theme qt6ct cliphist wl-clipboard grim slurp jq playerctl brightnessctl \
-  pavucontrol thunar lxsession btop cava fastfetch neovim git \
-  zsh zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search fzf eza bat
-yay -S waybar-cava-git awww fzf-tab-git
-
+sudo pacman -S --needed git
 git clone https://github.com/ArchangelProtocol/dotfilesforarch.git ~/.dotfiles
 cd ~/.dotfiles
 ./install.sh
 ```
 
-`install.sh` symlinks everything into place and moves existing files to `~/.dotfiles-backup/`.
+`install.sh` offers to install missing packages (AUR ones need `yay` or `paru`), symlinks everything into place, moves
+existing files to `~/.dotfiles-backup/`, and then asks about your monitors, keyboard and rice.
+`./install.sh --no-ask` only does the symlinks and colors.
 
-- **Paths:** some configs contain `/home/elias/`. For another username, run
-  `grep -rl /home/elias ~/.dotfiles --exclude-dir=.git | xargs sed -i "s|/home/elias|$HOME|g"`.
-- **Monitors:** set for three displays in `.config/hypr/hyprland.lua`. To match them by serial instead of port name, create `.config/hypr/modules/local.lua` (ignored by git) that returns `{ LEFT = "desc:...", MIDDLE = "desc:...", RIGHT = "desc:..." }`, using the descriptions from `hyprctl monitors`. The compact bar goes on whichever monitor is rotated.
+## Fit it to your computer
+
+```bash
+rice-setup             # everything
+rice-setup monitors    # resolution, refresh rate, rotation, scale, order, one screen only, mirroring
+rice-setup input       # keyboard layout, touchpad scrolling, mouse speed
+rice-setup look        # pick a rice
+```
+
+- **Monitors:** run it inside Hyprland, so it can read your screens. A new layout goes back by itself after 15 seconds
+  unless you confirm it. On a first install from a TTY, let Hyprland place the screens, then run `rice-setup monitors` after login.
+- **Where it is saved:** `local_monitors.lua` and `local_input.lua` in `.config/hypr/modules/`, both ignored by git. Delete one
+  to return to the repo's settings (three displays, Norwegian keyboard). The compact bar goes on rotated monitors.
 - **Wallpaper:** the Cyberpunk one is not included; put yours at `~/Pictures/riceHypr/cyberpunk.jpg`.
 - **LibreWolf:** not linked by `install.sh`. Copy `chrome/` and `user.js` from `.config/librewolf-theme` into your profile folder (see `about:profiles`).
 - **Vesktop:** an unofficial Discord client, which Discord's terms do not allow.

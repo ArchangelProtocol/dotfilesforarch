@@ -8,3 +8,4 @@ __pycache__/
 
 # Monitor serials, this computer only
 .config/hypr/modules/local.lua
+.config/hypr/modules/local_*.lua

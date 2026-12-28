@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""rice-setup - fit these dotfiles to this computer.
+
+  rice-setup             go through everything
+  rice-setup monitors    screens: mode, rotation, scale, order, mirroring
+  rice-setup input       keyboard layout, touchpad and mouse
+  rice-setup look        pick a rice
+
+Answers are saved in ~/.config/hypr/modules/local_monitors.lua and local_input.lua.
+Git ignores both. Delete one to go back to the settings in the repo.
+"""
+import json, os, re, select, subprocess, sys
+
+CFG = os.path.expanduser("~/.config/")
+MODULES = CFG + "hypr/modules/"
+MONITORS, INPUT = MODULES + "local_monitors.lua", MODULES + "local_input.lua"
+RICE = CFG + "rice/rice"
+XKB = "/usr/share/X11/xkb/rules/base.lst"
+WORKSPACES = 10
+KEEP_SECONDS = 15
+HEADER = "-- Written by rice-setup. Run it again to change this, or delete the file to undo.\n"
+
+
+# ---- Questions ----
+
+def ask(text, default, check):
+    """Repeat until check() accepts the answer. check raises ValueError to refuse it."""
+    while True:
+        answer = input(f"{text} [{default}]: ").strip() or str(default)
+        try:
+            return check(answer)
+        except ValueError as e:
+            print(f"  {e}")
+
+
+def choose(text, options, default=0):
+    print(f"\n{text}")
+    for i, o in enumerate(options, 1):
+        print(f"  {i}) {o}")
+
+    def check(a):
+        if not a.isdecimal() or not 1 <= int(a) <= len(options):
+            raise ValueError(f"Type a number from 1 to {len(options)}")
+        return int(a) - 1
+    return ask("Choice", default + 1, check)
+
+
+def yes(text, default=True):
+    def check(a):
+        if a.lower() not in ("y", "yes", "n", "no"):
+            raise ValueError("Type y or n")
+        return a.lower().startswith("y")
+    return ask(f"{text} (y/n)", "y" if default else "n", check)
+
+
+# ---- Files ----
+
+def lua(x):
+    if isinstance(x, dict):
+        return "{ " + ", ".join(f"{k} = {lua(v)}" for k, v in x.items()) + " }"
+    if isinstance(x, list):
+        return "{\n" + "".join(f"    {lua(v)},\n" for v in x) + "}"
+    return json.dumps(x, ensure_ascii=False)  # strings, numbers and booleans look the same in Lua
+
+
+def read(path):
+    try:
+        with open(path) as f:
+            return f.read()
+    except FileNotFoundError:
+        return None
+
+
+def write(path, text):
+    """text=None removes the file."""
+    if text is None:
+        if os.path.exists(path):
+            os.remove(path)
+        return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".new", "w") as f:
+        f.write(text)
+    os.replace(path + ".new", path)
+
+
+def in_hyprland():
+    return bool(os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"))
+
+
+def quiet(*cmd):
+    try:
+        subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
+# ---- Monitors ----
+
+def modes(m):
+    """[(width, height, 'refresh')], best first."""
+    found = {(int(a), int(b), c) for a, b, c in
+             (x.groups() for x in (re.fullmatch(r"(\d+)x(\d+)@([\d.]+)Hz", s) for s in m["availableModes"]) if x)}
+    if not found:  # virtual screens list no modes
+        found = {(m["width"] or 1920, m["height"] or 1080, f"{m['refreshRate'] or 60:.2f}")}
+    # 4K TVs also offer the slightly wider cinema size, which gets squeezed
+    if any(x[:2] == (3840, 2160) for x in found):
+        found = {x for x in found if x[:2] != (4096, 2160)}
+    return sorted(found, key=lambda x: (x[0] * x[1], float(x[2])), reverse=True)
+
+
+def scales(w, h):
+    """Hyprland only takes scales in steps of 1/120 that give whole pixels."""
+    return [n / 120 for n in range(60, 361) if w * 120 % n == 0 and h * 120 % n == 0]
+
+
+def output(m, everyone):
+    """Match by description, since port names can change. Identical screens need the port."""
+    d = m["description"].strip()
+    if not d or any(o is not m and o["description"].strip().startswith(d) for o in everyone):
+        return m["name"]
+    return "desc:" + d
+
+
+def label(m):
+    return f"{m['name']} ({m['description'].strip() or 'no name'})"
+
+
+def place(screens, stacked=False):
+    """Put the screens edge to edge, centered on each other. Returns the hl.monitor rules."""
+    sizes = []
+    for s in screens:
+        w, h = round(s["w"] / s["scale"]), round(s["h"] / s["scale"])
+        sizes.append((h, w) if s["transform"] % 2 else (w, h))
+    widest, tallest = max(w for w, _ in sizes), max(h for _, h in sizes)
+    rules, at = [], 0
+    for s, (w, h) in zip(screens, sizes):
+        x, y = ((widest - w) // 2, at) if stacked else (at, (tallest - h) // 2)
+        at += h if stacked else w
+        rules.append({"output": s["output"], "mode": f"{s['w']}x{s['h']}@{s['hz']}", "position": f"{x}x{y}",
+                      "scale": f"{s['scale']:.6f}".rstrip("0").rstrip("."), "transform": s["transform"]})
+    return rules
+
+
+def share_workspaces(outputs, main):
+    """Split the workspaces in order. The main screen gets the ones left over."""
+    if len(outputs) == 1:
+        return [{"workspace": str(i), "monitor": outputs[0], "persistent": i <= 5} for i in range(1, WORKSPACES + 1)]
+    each, extra = divmod(WORKSPACES, len(outputs))
+    rules, n = [], 1
+    for i, o in enumerate(outputs):
+        for _ in range(each + (extra if i == main else 0)):
+            rules.append({"workspace": str(n), "monitor": o, "persistent": True})
+            n += 1
+    return rules
+
+
+def monitor_file(rules, workspaces):
+    return f"{HEADER}return {{\nmonitors = {lua(rules)},\nworkspaces = {lua(workspaces)},\n}}\n"
+
+
+def screen(m, everyone, step_by_step):
+    available = modes(m)
+    w, h, hz = available[0]
+    transform = m["transform"]
+    if step_by_step:
+        print(f"\n--- {label(m)} ---")
+        sizes = list(dict.fromkeys(x[:2] for x in available))
+        w, h = sizes[choose("Resolution", [f"{a}x{b}" for a, b in sizes])]
+        rates = [x[2] for x in available if x[:2] == (w, h)]
+        hz = rates[choose("Refresh rate", [r + " Hz" for r in rates])] if len(rates) > 1 else rates[0]
+        turns = ["Normal", "Portrait (90 degrees)", "Upside down (180 degrees)", "Portrait, other way up (270 degrees)"]
+        if transform > 3:
+            turns += ["Flipped", "Flipped, 90 degrees", "Flipped, 180 degrees", "Flipped, 270 degrees"]
+        transform = choose("Rotation", turns, transform)
+    valid = scales(w, h)
+    now = m["scale"] if m["scale"] > 0 else 1
+    scale = min(valid, key=lambda s: abs(s - now))
+    if step_by_step:
+        offer = sorted({min(valid, key=lambda s: abs(s - x)) for x in (1, 1.25, 1.5, 1.75, 2, 2.5, 3)} | {scale})
+        names = [f"{s:.0%}  (room for {round(w / s)}x{round(h / s)})" for s in offer]
+        scale = offer[choose("Scale (bigger number = bigger text)", names, offer.index(scale))]
+    return {"output": output(m, everyone), "w": w, "h": h, "hz": hz, "scale": scale, "transform": transform}
+
+
+def off(ms, everyone):
+    return [{"output": output(m, everyone), "disabled": True} for m in ms]
+
+
+def order(ms, text):
+    """ms in the order the user types, e.g. '2 1 3'."""
+    print(f"\n{text}")
+    for i, m in enumerate(ms, 1):
+        print(f"  {i}) {label(m)}")
+
+    def check(a):
+        picked = re.findall(r"\d+", a)
+        if sorted(map(int, picked)) != list(range(1, len(ms) + 1)):
+            raise ValueError(f"Type every number from 1 to {len(ms)} once, like: "
+                             + " ".join(map(str, range(len(ms), 0, -1))))
+        return [ms[int(p) - 1] for p in picked]
+    return ask("Order", " ".join(str(i) for i in range(1, len(ms) + 1)), check)
+
+
+def monitors():
+    print("\n== Monitors ==")
+    if not in_hyprland():
+        pick = choose("Hyprland is not running, so the screens cannot be read yet. Until you log in and run rice-setup monitors:",
+                      ["Let Hyprland place every screen by itself", "Use the three-screen layout from the repo",
+                       "Leave it as it is now"], 2 if read(MONITORS) or read(MODULES + "local.lua") else 0)
+        if pick < 2:
+            write(MONITORS, None if pick else monitor_file([], []))
+        return
+
+    r = subprocess.run(["hyprctl", "-j", "monitors", "all"], capture_output=True, text=True, timeout=10)
+    try:
+        everyone = json.loads(r.stdout)
+    except ValueError:
+        everyone = []
+    if not everyone:
+        return print("hyprctl did not list any screens, so nothing was changed.")
+    everyone.sort(key=lambda m: (m["disabled"], m["x"], m["y"]))
+    print("Found:")
+    for m in everyone:
+        state = "off" if m["disabled"] else f"{m['width']}x{m['height']} at {m['refreshRate']:.0f} Hz"
+        print(f"  {label(m)}: {state}")
+
+    many = len(everyone) > 1
+    actions = [("Automatic: best resolution and refresh rate, same order and rotation as now", "auto"),
+               ("Step by step", "steps")]
+    if many:
+        actions += [("Only one screen on", "single"), ("Same picture on every screen", "mirror")]
+    actions += [("The three-screen layout from the repo", "stock"), ("Change nothing", "skip")]
+    pick = actions[choose("What do you want?", [a[0] for a in actions])][1]
+    if pick == "skip":
+        return
+
+    names = [label(m) for m in everyone]
+    if pick == "stock":
+        text = None
+    elif pick == "single":
+        m = everyone[choose("Which screen?", names)]
+        rules = place([screen(m, everyone, False)])
+        rest = [o for o in everyone if o is not m]
+        text = monitor_file(rules + off(rest, everyone), share_workspaces([rules[0]["output"]], 0))
+    elif pick == "mirror":
+        m = everyone[choose("Which screen should the others copy?", names)]
+        rules = place([screen(m, everyone, False)])
+        copies = [{"output": output(o, everyone), "mode": "preferred", "position": "auto", "scale": "1", "mirror": m["name"]}
+                  for o in everyone if o is not m]
+        text = monitor_file(rules + copies, share_workspaces([rules[0]["output"]], 0))
+    else:
+        steps, used, stacked = pick == "steps", everyone, False
+        if steps and many:
+            used = [m for m in everyone if yes(f"\nUse {label(m)}?")]
+            if not used:
+                return print("At least one screen has to be on, so nothing was changed.")
+            if len(used) > 1:
+                stacked = choose("How do the screens stand?", ["Side by side", "On top of each other"]) == 1
+                used = order(used, "Order, from top to bottom" if stacked else "Order, from left to right")
+        rules = place([screen(m, everyone, steps) for m in used], stacked)
+        main = len(used) // 2
+        if steps and len(used) > 1:
+            main = choose("Main screen (gets the most workspaces)", [label(m) for m in used], main)
+        unused = [m for m in everyone if m not in used]
+        text = monitor_file(rules + off(unused, everyone), share_workspaces([x["output"] for x in rules], main))
+    apply_monitors(text)
+
+
+def apply_monitors(text):
+    """Try the layout, and go back unless the user can see it and says so."""
+    before, keep = read(MONITORS), False
+    try:
+        write(MONITORS, text)
+        quiet("hyprctl", "reload")
+        print(f"\nKeep this layout? Type y and press Enter within {KEEP_SECONDS} seconds, or it goes back: ", end="", flush=True)
+        keep = bool(select.select([sys.stdin], [], [], KEEP_SECONDS)[0]) and sys.stdin.readline().strip().lower() in ("y", "yes")
+    finally:
+        if not keep:
+            write(MONITORS, before)
+            quiet("hyprctl", "reload")
+            print("\nWent back to the old layout.")
+    quiet(CFG + "waybar/scripts/launch.sh")
+    quiet(RICE, "wallpaper", "show")
+    if keep:
+        print("Saved.")
+
+
+# ---- Keyboard, touchpad, mouse ----
+
+def layouts():
+    """Layout codes known to the system, or an empty set if there is no list."""
+    part = re.search(r"^! layout\n(.*?)(?:\n\n|\Z)", read(XKB) or "", re.S | re.M)
+    return {line.split()[0] for line in part[1].splitlines() if line.strip()} if part else set()
+
+
+def input_settings():
+    print("\n== Keyboard, touchpad and mouse ==")
+    old = read(INPUT) or ""
+
+    def was(key, default):
+        m = re.search(rf'\b{key} = (?:"([^"]*)"|([^\s,]+))', old)
+        return (m[1] if m[1] is not None else m[2]) if m else default
+
+    known = layouts()
+
+    def check_layout(a):
+        codes = [c.strip() for c in a.split(",")]
+        bad = [c for c in codes if not re.fullmatch(r"[a-z]+", c) or (known and c not in known)]
+        if bad:
+            raise ValueError(f"Unknown layout: {', '.join(bad)}. Examples: no, us, gb, de, se")
+        return ",".join(codes)
+
+    def check_speed(a):
+        try:
+            x = float(a)
+        except ValueError:
+            x = 9
+        if not -1 <= x <= 1:
+            raise ValueError("Type a number from -1 to 1")
+        return x
+
+    layout = ask("Keyboard layout (two with a comma, like no,us, switch with Alt+Shift)", was("kb_layout", "no"), check_layout)
+    natural = yes("Touchpad scrolls like a phone", was("natural_scroll", "true") == "true")
+    speed = ask("Mouse speed, from -1 (slow) to 1 (fast)", was("sensitivity", "0"), check_speed)
+    settings = {"kb_layout": layout, "kb_options": "grp:alt_shift_toggle" if "," in layout else "",
+                "natural_scroll": natural, "sensitivity": speed}
+    write(INPUT, f"{HEADER}return {lua(settings)}\n")
+    if in_hyprland():
+        quiet("hyprctl", "reload")
+    print("Saved.")
+
+
+# ---- Look ----
+
+def look():
+    print("\n== Look ==")
+    lines = subprocess.run([RICE, "list"], capture_output=True, text=True, check=True).stdout.splitlines()
+    names = [x[2:] for x in lines]
+    active = next((i for i, x in enumerate(lines) if x.startswith("*")), 0)
+    pick = choose("Rice", names, active)
+    if pick != active or not lines[active].startswith("*"):
+        subprocess.run([RICE, "use", names[pick]], check=True)
+
+
+PARTS = {"monitors": monitors, "input": input_settings, "look": look}
+
+
+def main(a):
+    if len(a) > 1 or (a and a[0] not in PARTS):
+        print(__doc__)
+        return 0 if a[0] in ("-h", "--help") else 1
+    try:
+        for part in [PARTS[a[0]]] if a else PARTS.values():
+            part()
+    except (KeyboardInterrupt, EOFError):
+        print("\nStopped. Finished parts are saved. Run rice-setup to continue.")
+        return 130
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
