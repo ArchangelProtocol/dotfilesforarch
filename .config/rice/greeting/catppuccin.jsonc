@@ -1,0 +1,16 @@
+{
+  "logo": {
+    "type": "none"
+  },
+  "display": {
+    "separator": "  "
+  },
+  "modules": [
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;@@pink:;@@m● \u001b[38;2;@@orange:;@@m● \u001b[38;2;@@yellow:;@@m● \u001b[38;2;@@green:;@@m● \u001b[38;2;@@cyan:;@@m● \u001b[38;2;@@violet:;@@m●"
+    },
+    "break"
+  ]
+}

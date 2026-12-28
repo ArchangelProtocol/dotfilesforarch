@@ -1,0 +1,73 @@
+{
+  "title": "Cyberpunk",
+  "wallpaper": "~/Pictures/riceHypr/cyberpunk.jpg",
+  "colors": {
+    "bg": "#0b0714",
+    "panel": "#140c22",
+    "panel2": "#2a1848",
+    "fg": "#eeffff",
+    "dim": "#9d8fc0",
+    "pink": "#ff0055",
+    "cyan": "#00e5ff",
+    "yellow": "#fffc58",
+    "violet": "#d57bff",
+    "green": "#00ff9c",
+    "orange": "#ff4081",
+    "teal": "#0dcdcd",
+    "sky": "#76c1ff",
+    "lilac": "#c592ff",
+    "deep": "#07040e",
+    "shadow": "#05030a",
+    "view": "#100a1c",
+    "surface": "#1c1130",
+    "surface2": "#21143a",
+    "line": "#3a2460",
+    "mid": "#35205c",
+    "hover": "#4a2a7a",
+    "dim2": "#6f5f96",
+    "comment": "#8576ad",
+    "soft": "#b9acd8",
+    "critical": "#2a0618",
+    "green2": "#00a878",
+    "violet2": "#8a2be2"
+  },
+  "style": {
+    "radius": 4,
+    "radius_small": 2,
+    "gaps_in": 6,
+    "gaps_out": 14,
+    "border": 2,
+    "edge": 2,
+    "bar_line": 2,
+    "glow": "66",
+    "corner": 1
+  },
+  "text": {
+    "launcher": "NETRUN",
+    "search": "// search",
+    "greeting": "// SYSTEM ONLINE",
+    "lock_prompt": "// ENTER PASSWORD",
+    "lock_fail": "ACCESS DENIED"
+  },
+  "terminal": {
+    "background": "#120b10",
+    "ansi": [
+      "#000000",
+      "#FF0055",
+      "#009550",
+      "#F4EF00",
+      "#6766B3",
+      "#D57BFF",
+      "#0DCDCD",
+      "#EEFFFF",
+      "#777777",
+      "#FF4081",
+      "#00FF9C",
+      "#FFFC58",
+      "#76C1FF",
+      "#C592FF",
+      "#00FFC8",
+      "#FFFFFF"
+    ]
+  }
+}

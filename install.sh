@@ -32,12 +32,14 @@ for d in dunst fastfetch gtk-3.0 gtk-4.0 qt6ct nvim; do
     link "$DOTFILES/.config/$d" "$HOME/.config/$d"
 done
 link "$DOTFILES/.config/btop/btop.conf" "$HOME/.config/btop/btop.conf"
-link "$DOTFILES/.config/btop/themes/cyberpunk.theme" "$HOME/.config/btop/themes/cyberpunk.theme"
-link "$DOTFILES/.config/cava/config" "$HOME/.config/cava/config"
-link "$DOTFILES/.config/vesktop/themes/cyberpunk.theme.css" "$HOME/.config/vesktop/themes/cyberpunk.theme.css"
+link "$DOTFILES/.config/rice" "$HOME/.config/rice"
+link "$DOTFILES/.config/rice/rice" "$HOME/.local/bin/rice"
 mkdir -p "$HOME/.config/zsh"
 link "$DOTFILES/.zshrc"         "$HOME/.zshrc"
 link "$DOTFILES/.bashrc"        "$HOME/.bashrc"
 link "$DOTFILES/rice-switch"    "$HOME/.local/bin/rice-switch"
+
+# Write the colors for the active rice (cyberpunk on a new install)
+"$DOTFILES/.config/rice/rice" use "$(cat "$DOTFILES/.config/rice/current" 2>/dev/null || echo cyberpunk)"
 
 echo "Done. Reload Waybar with Super+R and open a new terminal."

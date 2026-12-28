@@ -1,0 +1,16 @@
+
+/* ---- Nord: tabs and toolbar ---- */
+:root, #navigator-toolbox, #browser, panel, menupopup {
+  --tab-border-radius: 4px !important;
+  --toolbarbutton-border-radius: 4px !important;
+  --urlbar-border-radius: 4px !important;
+  --urlbar-background-border-radius: 4px !important;
+  --urlbar-inner-border-radius: 2px !important;
+  --panel-border-radius: 4px !important;
+  --popup-border-radius: 4px !important;
+}
+/* Flat tabs with a line underneath the selected one */
+.tab-background { background-color: transparent !important; }
+.tabbrowser-tab[selected] .tab-background { box-shadow: inset 0 -2px 0 #@@cyan@@ !important; }
+.tabbrowser-tab[selected] .tab-label { color: #@@fg@@ !important; }
+:root, #navigator-toolbox, #browser { --chrome-content-separator-color: #@@panel2@@ !important; }

@@ -1,4 +1,4 @@
-/* Cyberpunk palette for GTK apps (used by adw-gtk3 and libadwaita) */
+/* Palette for GTK apps (used by adw-gtk3 and libadwaita) */
 @define-color accent_color #00e5ff;
 @define-color accent_bg_color #ff0055;
 @define-color accent_fg_color #ffffff;

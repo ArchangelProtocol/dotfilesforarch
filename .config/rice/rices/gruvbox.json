@@ -1,0 +1,59 @@
+{
+  "title": "Gruvbox",
+  "wallpaper": "~/.config/rice/wallpapers/gruvbox.jpg",
+  "colors": {
+    "bg": "#1d2021",
+    "panel": "#282828",
+    "panel2": "#45403d",
+    "fg": "#d4be98",
+    "dim": "#a89984",
+    "pink": "#ea6962",
+    "cyan": "#7daea3",
+    "yellow": "#d8a657",
+    "violet": "#d3869b",
+    "green": "#a9b665",
+    "orange": "#e78a4e",
+    "teal": "#89b482",
+    "sky": "#7daea3",
+    "lilac": "#d3869b"
+  },
+  "style": {
+    "radius": 12,
+    "radius_small": 10,
+    "gaps_in": 8,
+    "gaps_out": 20,
+    "border": 2,
+    "edge": 0,
+    "bar_line": 1,
+    "glow": "22",
+    "corner": 2
+  },
+  "text": {
+    "launcher": "APPS",
+    "search": "Search...",
+    "greeting": "WELCOME BACK",
+    "lock_prompt": "Password",
+    "lock_fail": "Wrong password"
+  },
+  "terminal": {
+    "background": "#1d2021",
+    "ansi": [
+      "#45403d",
+      "#ea6962",
+      "#a9b665",
+      "#d8a657",
+      "#7daea3",
+      "#d3869b",
+      "#89b482",
+      "#d4be98",
+      "#a89984",
+      "#e78a4e",
+      "#a9b665",
+      "#d8a657",
+      "#7daea3",
+      "#d3869b",
+      "#7daea3",
+      "#ffffff"
+    ]
+  }
+}

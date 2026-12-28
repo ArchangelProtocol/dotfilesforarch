@@ -1,0 +1,24 @@
+
+/* ---- Cyberpunk: start page ---- */
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  /* Background: one thin planet edge glowing on the horizon */
+  body {
+    background:
+      radial-gradient(circle 1700px at 50% calc(100% + 1520px),
+        #@@bg@@ 99.6%, #@@cyan@@ 99.75%, #@@pink@@ 99.95%, transparent 100%),
+      radial-gradient(ellipse 60% 38% at 50% 88%, rgb(@@pink: @@ / 0.28), transparent 75%),
+      #@@bg@@ !important;
+    background-attachment: fixed !important;
+    font-family: "JetBrainsMono Nerd Font Propo", monospace !important;
+  }
+  .search-wrapper { margin-top: 14vh !important; }
+  .search-inner-wrapper { max-width: 520px !important; margin-inline: auto !important; }
+  .search-handoff-button, .search-inner-wrapper input {
+    background-color: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid #@@dim2@@ !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .search-handoff-button:hover, .search-inner-wrapper input:focus { border-bottom-color: #@@cyan@@ !important; }
+}

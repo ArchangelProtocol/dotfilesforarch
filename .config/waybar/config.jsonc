@@ -38,10 +38,10 @@
                 "mode": "month",
                 "weeks-pos": "left",
                 "format": {
-                    "months": "<span color='#ff0055'><b>{}</b></span>",
-                    "weekdays": "<span color='#00e5ff'>{}</span>",
-                    "weeks": "<span color='#9d8fc0'>{}</span>",
-                    "today": "<span color='#fffc58'><b><u>{}</u></b></span>"
+                    "months": "<b>{}</b>",
+                    "weekdays": "{}",
+                    "weeks": "{}",
+                    "today": "<b><u>{}</u></b>"
                 }
             }
         },
@@ -197,10 +197,10 @@
                 "mode": "month",
                 "weeks-pos": "left",
                 "format": {
-                    "months": "<span color='#ff0055'><b>{}</b></span>",
-                    "weekdays": "<span color='#00e5ff'>{}</span>",
-                    "weeks": "<span color='#9d8fc0'>{}</span>",
-                    "today": "<span color='#fffc58'><b><u>{}</u></b></span>"
+                    "months": "<b>{}</b>",
+                    "weekdays": "{}",
+                    "weeks": "{}",
+                    "today": "<b><u>{}</u></b>"
                 }
             }
         },

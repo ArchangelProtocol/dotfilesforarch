@@ -1,0 +1,20 @@
+configuration {
+    modi: "drun";
+    show-icons: true;
+    terminal: "kitty";
+    icon-theme: "Papirus-Dark";
+    display-drun: "@@launcher@@";
+    drun-display-format: "{name}";
+}
+@import "colors.rasi"
+window { transparency: "real"; location: center; anchor: center; width: 780px; background-color: @bg; border: 2px; border-color: @cyan; border-radius: @@radius@@px; }
+mainbox { padding: 0; children: [ inputbar, listview ]; }
+inputbar { padding: 14px 18px; spacing: 14px; border: 0 0 2px 0; border-color: @pink; background-color: @panel; children: [ prompt, entry ]; }
+prompt { text-color: #@@bg@@; background-color: @pink; padding: 4px 12px; font: "JetBrainsMono Nerd Font Propo Bold 12"; vertical-align: 0.5; }
+entry { text-color: @cyan; placeholder: "@@search@@"; placeholder-color: @dim; vertical-align: 0.5; padding: 4px 0; }
+listview { columns: 5; lines: 3; spacing: 8px; padding: 14px; fixed-height: true; fixed-columns: true; scrollbar: false; cycle: true; layout: vertical; flow: horizontal; }
+element { orientation: vertical; padding: 16px 8px; spacing: 12px; border: 0 0 2px 0; border-color: transparent; border-radius: @@radius_small@@px; cursor: pointer; }
+element selected.normal { background-color: @panel; text-color: @yellow; border-color: @yellow; }
+element-icon { size: 52px; horizontal-align: 0.5; cursor: inherit; }
+element-text { horizontal-align: 0.5; vertical-align: 0.5; text-color: inherit; highlight: bold #@@pink@@; cursor: inherit; }
+error-message { padding: 16px; background-color: @bg; }

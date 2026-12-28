@@ -1,0 +1,70 @@
+/* Theme for the LibreWolf interface (toolbar, tabs, menus) */
+:root {
+  --cp-bg: #@@bg@@; --cp-panel: #@@panel@@; --cp-panel2: #@@panel2@@; --cp-fg: #@@fg@@; --cp-dim: #@@dim@@;
+  --cp-pink: #@@pink@@; --cp-cyan: #@@cyan@@; --cp-yellow: #@@yellow@@; --cp-violet: #@@violet@@;
+}
+:root, #navigator-toolbox, #browser, #sidebar-main, #sidebar-box, panel, menupopup {
+  color-scheme: dark !important;
+  --color-accent-primary: var(--cp-cyan) !important;
+  --focus-outline-color: var(--cp-cyan) !important;
+  --background-color-canvas: var(--cp-bg) !important;
+  --background-color-box: var(--cp-panel) !important;
+  --lwt-accent-color: var(--cp-bg) !important;
+  --toolbox-background-color: var(--cp-bg) !important;
+  --toolbox-background-color-inactive: var(--cp-bg) !important;
+  --toolbox-text-color: var(--cp-dim) !important;
+  --toolbar-background-color: var(--cp-bg) !important;
+  --toolbar-text-color: var(--cp-fg) !important;
+  --toolbarbutton-icon-fill: var(--cp-dim) !important;
+  --toolbarbutton-icon-fill-attention: var(--cp-yellow) !important;
+  --toolbarbutton-background-color-hover: var(--cp-panel2) !important;
+  --toolbarbutton-background-color-active: #@@hover@@ !important;
+  --toolbarbutton-border-radius: 3px !important;
+  --toolbar-field-background-color: var(--cp-panel) !important;
+  --toolbar-field-background-color-focus: var(--cp-bg) !important;
+  --toolbar-field-text-color: var(--cp-fg) !important;
+  --toolbar-field-text-color-focus: var(--cp-cyan) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-border-color-focus: var(--cp-cyan) !important;
+  --urlbar-border-radius: 3px !important;
+  --urlbar-background-border-radius: 3px !important;
+  --urlbar-inner-border-radius: 2px !important;
+  --urlbar-box-background-color: var(--cp-panel2) !important;
+  --urlbar-box-background-color-hover: #@@hover@@ !important;
+  --urlbar-box-text-color: var(--cp-yellow) !important;
+  --urlbarview-background-color-hover: #@@surface@@ !important;
+  --urlbarview-background-color-selected: var(--cp-panel2) !important;
+  --urlbarview-text-color-selected: var(--cp-yellow) !important;
+  --urlbarview-separator-color: var(--cp-panel2) !important;
+  --tab-border-radius: 3px !important;
+  --tab-background-color-hover: #@@surface@@ !important;
+  --tab-background-color-selected: var(--cp-panel) !important;
+  --tab-text-color-selected: var(--cp-yellow) !important;
+  --sidebar-background-color: var(--cp-bg) !important;
+  --sidebar-text-color: var(--cp-fg) !important;
+  --sidebar-border-color: var(--cp-panel2) !important;
+  --panel-background-color: var(--cp-panel) !important;
+  --panel-text-color: var(--cp-fg) !important;
+  --panel-border-color: var(--cp-cyan) !important;
+  --panel-border-radius: 4px !important;
+  --popup-background-color: var(--cp-panel) !important;
+  --popup-border-color: var(--cp-cyan) !important;
+  --popup-border-radius: 4px !important;
+  --chrome-content-separator-color: var(--cp-pink) !important;
+}
+#navigator-toolbox {
+  font-family: "JetBrainsMono Nerd Font Propo", monospace !important;
+  border-bottom: 1px solid var(--cp-panel2) !important;
+}
+#urlbar[focused] > .urlbar-background { box-shadow: 0 0 12px rgb(@@cyan: @@ / 0.45) !important; }
+menupopup menuitem[_moz-menuactive], menupopup menu[_moz-menuactive] {
+  background-color: var(--cp-panel2) !important;
+  color: var(--cp-yellow) !important;
+}
+
+/* Minimal: hide the tab list button, empty spacers and the empty-bookmarks hint */
+#alltabs-button, #nav-bar toolbarspring, .titlebar-spacer, #personal-toolbar-empty { display: none !important; }
+#PersonalToolbar:has(#personal-toolbar-empty:not([hidden])) { visibility: collapse !important; }
+/* The toolbar buttons light up on hover */
+#nav-bar toolbarbutton:hover { --toolbarbutton-icon-fill: var(--cp-cyan) !important; }
+#urlbar:not([focused]) #urlbar-input { text-align: center !important; }

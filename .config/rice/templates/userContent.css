@@ -1,0 +1,25 @@
+/* Start page and browser pages. Normal websites are not changed. */
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing"), url("about:blank") {
+  :root { color-scheme: dark !important; background-color: #@@bg@@ !important; }
+}
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  :root, body {
+    --newtab-background-color: #@@bg@@ !important;
+    --newtab-background-color-secondary: #@@panel@@ !important;
+    --newtab-text-primary-color: #@@fg@@ !important;
+    --newtab-wordmark-color: #@@pink@@ !important;
+    --color-accent-primary: #@@cyan@@ !important;
+  }
+  /* No logo, no customize button */
+  .logo-and-wordmark, .logo-and-wordmark-wrapper, .personalizeButtonWrapper, .personalize-button { display: none !important; }
+}
+@-moz-document url-prefix("about:preferences"), url-prefix("about:addons"), url-prefix("about:config"), url-prefix("about:neterror"), url-prefix("about:downloads") {
+  :root {
+    color-scheme: dark !important;
+    --background-color-canvas: #@@bg@@ !important;
+    --background-color-box: #@@panel@@ !important;
+    --color-accent-primary: #@@cyan@@ !important;
+    --color-accent-primary-hover: #@@pink@@ !important;
+    --focus-outline-color: #@@cyan@@ !important;
+  }
+}

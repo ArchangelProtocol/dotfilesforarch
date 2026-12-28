@@ -1,0 +1,19 @@
+
+/* ---- Nord: start page ---- */
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  /* Plain background, one search line */
+  body {
+    background: #@@bg@@ !important;
+    font-family: "JetBrainsMono Nerd Font Propo", monospace !important;
+  }
+  .search-wrapper { margin-top: 14vh !important; }
+  .search-inner-wrapper { max-width: 520px !important; margin-inline: auto !important; }
+  .search-handoff-button, .search-inner-wrapper input {
+    background-color: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid #@@dim2@@ !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .search-handoff-button:hover, .search-inner-wrapper input:focus { border-bottom-color: #@@cyan@@ !important; }
+}

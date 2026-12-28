@@ -1,0 +1,29 @@
+{
+  "logo": {
+    "type": "none"
+  },
+  "display": {
+    "separator": "  "
+  },
+  "modules": [
+    "break",
+    {
+      "type": "kernel",
+      "key": "  kernel",
+      "keyColor": "38;2;@@cyan:;@@",
+      "format": "{release}"
+    },
+    {
+      "type": "uptime",
+      "key": "  uptime",
+      "keyColor": "38;2;@@sky:;@@"
+    },
+    {
+      "type": "disk",
+      "key": "  disk  ",
+      "keyColor": "38;2;@@violet:;@@",
+      "folders": "/"
+    },
+    "break"
+  ]
+}

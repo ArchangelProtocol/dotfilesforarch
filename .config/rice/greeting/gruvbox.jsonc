@@ -1,0 +1,59 @@
+{
+  "logo": {
+    "source": "arch_small",
+    "color": {
+      "1": "38;2;@@yellow:;@@",
+      "2": "38;2;@@orange:;@@"
+    },
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": "  "
+  },
+  "modules": [
+    "break",
+    {
+      "type": "title",
+      "color": {
+        "user": "38;2;@@yellow:;@@",
+        "at": "38;2;@@dim:;@@",
+        "host": "38;2;@@green:;@@"
+      }
+    },
+    {
+      "type": "os",
+      "key": "  os    ",
+      "keyColor": "38;2;@@pink:;@@"
+    },
+    {
+      "type": "wm",
+      "key": "  wm    ",
+      "keyColor": "38;2;@@orange:;@@"
+    },
+    {
+      "type": "shell",
+      "key": "  shell ",
+      "keyColor": "38;2;@@yellow:;@@"
+    },
+    {
+      "type": "memory",
+      "key": "󰍛  memory",
+      "keyColor": "38;2;@@green:;@@"
+    },
+    {
+      "type": "uptime",
+      "key": "  uptime",
+      "keyColor": "38;2;@@cyan:;@@"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;@@pink:;@@m● \u001b[38;2;@@orange:;@@m● \u001b[38;2;@@yellow:;@@m● \u001b[38;2;@@green:;@@m● \u001b[38;2;@@cyan:;@@m● \u001b[38;2;@@violet:;@@m●"
+    },
+    "break"
+  ]
+}

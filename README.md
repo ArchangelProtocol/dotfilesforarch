@@ -1,9 +1,10 @@
-# .dotfiles: Cyberpunk Hyprland rice
+# .dotfiles: Hyprland rices
 
-Hot pink, neon cyan, acid yellow and violet on near-black, for Hyprland on Arch Linux.
+Cyberpunk by default (hot pink, neon cyan, acid yellow and violet on near-black), with Gruvbox, Catppuccin and Nord one shortcut away. For Hyprland on Arch Linux.
 
 | Part | Config |
 |---|---|
+| Rice switcher, palettes and templates | `.config/rice` |
 | Hyprland, lock screen, screenshots | `.config/hypr` |
 | Waybar and volume popup | `.config/waybar` |
 | Rofi launcher, power, clipboard, window and shortcut menus | `.config/rofi` |
@@ -35,14 +36,29 @@ cd ~/.dotfiles
 - **Paths:** some configs contain `/home/elias/`. For another username, run
   `grep -rl /home/elias ~/.dotfiles --exclude-dir=.git | xargs sed -i "s|/home/elias|$HOME|g"`.
 - **Monitors:** set for three displays in `.config/hypr/hyprland.lua`; the compact bar is tied to `HDMI-A-1` in `.config/waybar/config.jsonc`.
-- **Wallpaper:** not included. The lock screen expects `~/Pictures/wallpapers/cyberpunk.jpg`; set the desktop with `awww img <file>`.
+- **Wallpaper:** the Cyberpunk one is not included; put yours at `~/Pictures/riceHypr/cyberpunk.jpg`.
 - **LibreWolf:** not linked by `install.sh`. Copy `chrome/` and `user.js` from `.config/librewolf-theme` into your profile folder (see `about:profiles`).
 - **Vesktop:** an unofficial Discord client, which Discord's terms do not allow.
 
-## Switching rices
+## Rices
+
+Press **Super+T** to pick a look, or use the terminal. Shortcuts, monitors and layout stay the same.
 
 ```bash
-rice-switch save <name>   # snapshot the active configs
-rice-switch use <name>    # restore a snapshot (saves the current state first)
-rice-switch list
+rice list          # cyberpunk, gruvbox, catppuccin, nord
+rice use nord      # switch
+rice new mine      # copy the active rice, then edit ~/.config/rice/rices/mine.json
+rice reload        # apply your edits
 ```
+
+Each rice is one file in `.config/rice/rices/` with its colors, corners, gaps and wallpaper. `rice` fills them into
+`.config/rice/templates/` and overwrites the generated files, so edit the template (not, say, `waybar/style.css`) for style changes.
+
+Each rice also has its own zsh prompt and extras (`.config/rice/zsh/<name>.zsh`) and terminal greeting
+(`.config/rice/greeting/<name>.jsonc`). Shared zsh settings stay in `.zshrc`. LibreWolf tabs and start page
+per rice are in `.config/rice/librewolf/`. Rices also show up in the app launcher.
+
+Press **Super+Shift+W** to pick a wallpaper for the active rice. It lists only the pictures in
+`~/Pictures/riceHypr/<name>/`, and each rice remembers its own choice (also used on the lock screen).
+
+`rice-switch save <name>` and `rice-switch use <name>` are separate: they snapshot and restore whole config folders, shortcuts included.

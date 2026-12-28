@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""rice - switch the look of the desktop. Shortcuts, monitors and layout stay the same.
+
+  rice list            show all rices (* = active)
+  rice use <name>      switch to a rice
+  rice reload          re-apply the active rice (after editing its file)
+  rice wallpaper       pick a wallpaper for the active rice (Super+Shift+W)
+  rice new <name>      copy the active rice to a new one you can edit
+
+Rices:     ~/.config/rice/rices/<name>.json   (colors, corners, gaps, wallpaper)
+zsh:       ~/.config/rice/zsh/<name>.zsh       (prompt, aliases, extras)
+Pictures:  ~/Pictures/riceHypr/<name>/         (wallpapers to pick from, only for that rice)
+Greeting:  ~/.config/rice/greeting/<name>.jsonc (what a new terminal shows)
+LibreWolf: ~/.config/rice/librewolf/<name>.*.css (tabs, toolbar, start page)
+Templates: ~/.config/rice/templates/          (@@name@@ is filled in from the rice)
+The generated files are overwritten on every switch, so edit the rice or template instead.
+"""
+import filecmp, glob, json, os, re, shutil, signal, subprocess, sys
+
+HOME = os.path.expanduser("~")
+CFG = HOME + "/.config/"
+BASE = CFG + "rice/"
+PICTURES = HOME + "/Pictures/riceHypr/"
+CHOSEN = HOME + "/.local/state/rice/wallpaper/"  # one file per rice, holding its picked wallpaper
+TARGETS = {
+    "hypr-theme.lua": "hypr/modules/theme.lua",
+    "hyprlock.conf": "hypr/hyprlock.conf",
+    "screenshot.sh": "hypr/scripts/screenshot.sh",
+    "waybar-colors.css": "waybar/colors/theme.css",
+    "waybar-style.css": "waybar/style.css",
+    "volume-popup.py": "waybar/scripts/volume-popup.py",
+    "rofi-colors.rasi": "rofi/theme/colors.rasi",
+    "rofi-launcher.rasi": "rofi/theme/launcher.rasi",
+    "rofi-menu.rasi": "rofi/theme/menu.rasi",
+    "dunstrc": "dunst/dunstrc",
+    "kitty.conf": "kitty/theme.conf",
+    "zsh-theme.zsh": "zsh/theme.zsh",
+    "btop.theme": "btop/themes/rice.theme",
+    "cava": "cava/config",
+    "gtk.css": ["gtk-3.0/gtk.css", "gtk-4.0/gtk.css"],
+    "qt6ct.conf": "qt6ct/colors/rice.conf",
+    "nvim.lua": "nvim/lua/plugins/rice.lua",
+    "vesktop.css": "vesktop/themes/cyberpunk.theme.css",
+    "userChrome.css": "@librewolf/userChrome.css",
+    "userContent.css": "@librewolf/userContent.css",
+}
+
+
+# Files each rice has its own version of: ~/.config/rice/<folder>/<rice><ending>
+PER_RICE = {("zsh", ".zsh"): "zsh/rice.zsh", ("greeting", ".jsonc"): "fastfetch/config.jsonc"}
+
+
+# Added to the end of the shared LibreWolf files, so each rice can shape tabs and start page
+WOLF = {".chrome.css": "userChrome.css", ".page.css": "userContent.css"}
+
+
+def own_file(folder, ending, name):
+    path = f"{BASE}{folder}/{name}{ending}"
+    return path if os.path.exists(path) else f"{BASE}{folder}/cyberpunk{ending}"
+
+
+def mix(a, b, t):
+    p = lambda h: [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    return "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(p(a), p(b)))
+
+
+def chosen_wallpaper(name):
+    try:
+        path = open(CHOSEN + name).read().rstrip("\n")
+    except FileNotFoundError:
+        return ""
+    return path if os.path.exists(path) else ""  # picture was deleted: back to the default
+
+
+def load(name):
+    path = f"{BASE}rices/{name}.json"
+    if not os.path.exists(path):
+        sys.exit(f"rice: no rice called '{name}' (try: rice list)")
+    r = json.load(open(path))
+    c = {k: v.lstrip("#").lower() for k, v in r["colors"].items()}
+    bad = [k for k, v in c.items() if not re.fullmatch(r"[0-9a-f]{6}", v)]
+    if bad:
+        sys.exit(f"rice: colors must look like #ff0055: {', '.join(bad)}")
+    # Shades that a rice may leave out are blended from its main colors
+    for k, a, b, t in (
+        ("deep", "bg", None, .35), ("shadow", "bg", None, .55), ("view", "bg", "panel", .5),
+        ("surface", "panel", "panel2", .35), ("surface2", "panel", "panel2", .6),
+        ("line", "panel2", "dim", .2), ("mid", "panel2", "violet", .1), ("hover", "panel2", "violet", .25),
+        ("dim2", "dim", "bg", .35), ("comment", "dim", "bg", .15), ("soft", "dim", "fg", .35),
+        ("critical", "bg", "pink", .15), ("green2", "green", "bg", .3), ("violet2", "violet", "bg", .3),
+    ):
+        c.setdefault(k, mix(c[a], c[b] if b else "000000", t))
+    v = {**c, **{k: str(x) for k, x in r["style"].items()}, **r["text"], "title": r["title"]}
+    v["default_wallpaper"] = os.path.expanduser(r["wallpaper"])
+    v["wallpaper"] = chosen_wallpaper(name) or v["default_wallpaper"]
+    v["wallpaper_conf"] = v["wallpaper"].replace("#", "##")  # a single # starts a comment in hyprlock.conf
+    v["terminal_bg"] = r["terminal"]["background"].lstrip("#")
+    for i, x in enumerate(r["terminal"]["ansi"]):
+        v[f"ansi{i}"] = x.lstrip("#")
+    return v
+
+
+def render(text, v, src):
+    def sub(m):
+        if m[1] not in v:
+            sys.exit(f"rice: {src} uses unknown value '{m[1]}'")
+        x = v[m[1]]
+        return m[2].join(str(int(x[i:i + 2], 16)) for i in (0, 2, 4)) if m[2] else x
+    return re.sub(r"@@(\w+?)(?::([;, ]+))?@@", sub, text)
+
+
+def build(name):
+    """Render everything in memory first, so a mistake never leaves a half-applied rice."""
+    v, out = load(name), {}
+    wolf = [os.path.dirname(p) for p in glob.glob(CFG + "librewolf/librewolf/*/chrome/userChrome.css")]
+    for src, dst in TARGETS.items():
+        text = render(open(f"{BASE}templates/{src}").read(), v, src)
+        for d in dst if isinstance(dst, list) else [dst]:
+            for p in [d.replace("@librewolf", w) for w in wolf] if d.startswith("@") else [CFG + d]:
+                out[p] = text
+    for (folder, ending), dst in PER_RICE.items():
+        path = own_file(folder, ending, name)
+        out[CFG + dst] = render(open(path).read(), v, path)
+    for ending, dst in WOLF.items():
+        path = own_file("librewolf", ending, name)
+        for w in wolf:
+            out[f"{w}/{dst}"] += render(open(path).read(), v, path)
+    return v, out
+
+
+def run(*cmd):
+    try:
+        return subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15).returncode == 0
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return False
+
+
+def use(name):
+    v, out = build(name)
+    for path, text in out.items():
+        path = os.path.realpath(path)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path + ".new", "w") as f:
+            f.write(text)
+        if text.startswith("#!"):
+            os.chmod(path + ".new", 0o755)
+        os.replace(path + ".new", path)
+    open(BASE + "current", "w").write(name + "\n")
+    menu_entries()
+    if not os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
+        return print(f"{v['title']} is set and will show at the next login")
+    run("hyprctl", "reload")
+    show_wallpaper(v)
+    run(CFG + "waybar/scripts/launch.sh")
+    run("dunstctl", "reload")
+    run("pkill", "-USR1", "-x", "kitty")  # kitty reloads its config on SIGUSR1
+    run("notify-send", "-t", "2500", f"{v['title']} loaded", "Restart open apps to see their new colors")
+    print(f"Switched to {v['title']}")
+
+
+def show_wallpaper(v):
+    if os.path.exists(v["wallpaper"]):
+        run("awww", "img", "--transition-type", "grow", "--transition-duration", "1", v["wallpaper"])
+
+
+def wallpapers(name):
+    """The rice's own default plus everything in its folder. Other rices' pictures never show up."""
+    folder = PICTURES + name
+    os.makedirs(folder, exist_ok=True)
+    found = [load(name)["default_wallpaper"]]
+    found += sorted(e.path for e in os.scandir(folder) if e.name.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
+    out = []
+    for p in found:
+        if os.path.exists(p) and not any(filecmp.cmp(p, q) for q in out):
+            out.append(p)
+    return out
+
+
+def pick_wallpaper():
+    name = current()
+    v, pics = load(name), wallpapers(name)
+    rows = "".join(f"{'Default' if p == v['default_wallpaper'] else os.path.splitext(os.path.basename(p))[0]}\0icon\x1f{p}\n" for p in pics)
+    active = [str(i) for i, p in enumerate(pics) if os.path.exists(v["wallpaper"]) and filecmp.cmp(p, v["wallpaper"])]
+    r = subprocess.run(
+        ["rofi", "-dmenu", "-i", "-no-custom", "-show-icons", "-format", "i", "-p", v["title"].upper(),
+         "-selected-row", active[0] if active else "0", "-theme", CFG + "rofi/theme/menu.rasi", "-theme-str",
+         "window { width: 900px; } listview { columns: 3; lines: 2; } element { orientation: vertical; } "
+         "element-icon { size: 240px; horizontal-align: 0.5; } element-text { horizontal-align: 0.5; }"],
+        input=rows, capture_output=True, text=True)
+    if r.returncode or not r.stdout.strip():
+        return
+    os.makedirs(CHOSEN, exist_ok=True)
+    with open(CHOSEN + name, "w") as f:
+        f.write(pics[int(r.stdout)] + "\n")
+    if current() != name:
+        return  # the rice was switched while the menu was open
+    # Only the desktop picture and the lock screen change, so the bar does not restart
+    v = load(name)
+    text = render(open(BASE + "templates/hyprlock.conf").read(), v, "hyprlock.conf")
+    with open(CFG + TARGETS["hyprlock.conf"], "w") as f:
+        f.write(text)
+    show_wallpaper(v)
+
+
+def menu_entries():
+    """Give every rice an entry in the app launcher, so typing 'rice' or its name finds it."""
+    apps, icons = HOME + "/.local/share/applications/", HOME + "/.local/share/rice/"
+    os.makedirs(apps, exist_ok=True)
+    os.makedirs(icons, exist_ok=True)
+    for old in glob.glob(apps + "rice-switch-to-*.desktop"):
+        os.remove(old)
+    for n in names():
+        try:
+            v = load(n)
+        except (SystemExit, KeyError, ValueError):
+            continue  # skip a rice that is still being edited
+        bars = "".join(f'<rect x="{14 + i * 10}" y="16" width="10" height="32" fill="#{v[c]}"/>'
+                       for i, c in enumerate(("pink", "yellow", "cyan", "violet")))
+        with open(f"{icons}{n}.svg", "w") as f:
+            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">'
+                    f'<rect x="3" y="3" width="58" height="58" rx="10" fill="#{v["bg"]}" stroke="#{v["cyan"]}" stroke-width="3"/>{bars}</svg>')
+        with open(f"{apps}rice-switch-to-{n}.desktop", "w") as f:
+            f.write(f"[Desktop Entry]\nType=Application\nName={v['title']}\nGenericName=Rice\nComment=Switch the desktop to {v['title']}\n"
+                    f"Exec={BASE}rice use {n}\nIcon={icons}{n}.svg\nTerminal=false\nCategories=Settings;\nKeywords=rice;theme;look;{n};\n")
+
+
+def names():
+    return sorted(os.path.basename(p)[:-5] for p in glob.glob(BASE + "rices/*.json"))
+
+
+def current():
+    try:
+        return open(BASE + "current").read().strip()
+    except FileNotFoundError:
+        return ""
+
+
+def main(a):
+    if a == ["list"]:
+        for n in names():
+            print(("* " if n == current() else "  ") + n)
+    elif a == ["current"]:
+        print(current())
+    elif len(a) == 2 and a[0] == "use":
+        use(a[1])
+    elif a == ["wallpaper"]:
+        pick_wallpaper()
+    elif a == ["reload"]:
+        use(current())
+    elif len(a) == 2 and a[0] == "check":  # render to memory only
+        print(f"{len(build(a[1])[1])} files ok")
+    elif len(a) == 2 and a[0] == "new":
+        if not re.fullmatch(r"[a-z0-9_-]+", a[1]):
+            sys.exit("rice: use lowercase letters, numbers, - and _ for the name")
+        path = f"{BASE}rices/{a[1]}.json"
+        if os.path.exists(path):
+            sys.exit(f"rice: '{a[1]}' already exists")
+        r = json.load(open(f"{BASE}rices/{current()}.json"))
+        r["title"] = a[1].replace("-", " ").title()
+        json.dump(r, open(path, "w"), indent=2, ensure_ascii=False)
+        for folder, ending in [*PER_RICE, *(("librewolf", e) for e in WOLF)]:
+            shutil.copy(own_file(folder, ending, current()), f"{BASE}{folder}/{a[1]}{ending}")
+        os.makedirs(PICTURES + a[1], exist_ok=True)
+        menu_entries()
+        print(f"Created {path}\nPrompt and aliases: {BASE}zsh/{a[1]}.zsh\nEdit it, then run: rice use {a[1]}")
+    else:
+        print(__doc__)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

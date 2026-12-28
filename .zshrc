@@ -51,12 +51,6 @@ zstyle ':completion:*' matcher-list \
 		'm:{a-zA-Z}={A-Za-z}' \
 		'+r:|[._-]=* r:|=*' \
 		'+l:|=*'
-zstyle ':vcs_info:*' formats ' %F{#fffc58} %b%f'
-zstyle ':fzf-tab:*' fzf-flags --style=full --height=90% --pointer '>' --gutter ' ' \
-                    --color 'pointer:#ff0055:bold,bg+:#2a1848,fg+:#fffc58:bold,info:#d57bff:bold,marker:#00ff9c:bold,hl:#00e5ff:bold,hl+:#ff0055:bold' \
-                    --input-label ' Search ' --color 'input-border:#00e5ff,input-label:#00e5ff:bold' \
-                    --list-label ' Results ' --color 'list-border:#ff0055,list-label:#ff0055:bold' \
-                    --preview-label ' Preview ' --preview-label-pos '27:bottom' --color 'preview-border:#d57bff,preview-label:#d57bff:bold'
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --icons=always --color=always -a $realpath'
 zstyle ':fzf-tab:complete:eza:*' fzf-preview 'eza -1 --icons=always --color=always -a $realpath'
 zstyle ':fzf-tab:complete:bat:*' fzf-preview 'bat --color=always --theme=base16 $realpath'
@@ -110,37 +104,27 @@ function dir_icon {
   fi
 }
 
-# Cyberpunk prompt: user block, path, git branch; second line turns pink after an error
-PS1='%K{#ff0055}%F{#0b0714}%B %n %b%k%K{#2a1848}%F{#ff0055}%F{#00e5ff} %~ %k%F{#2a1848}%f${vcs_info_msg_0_}
-%(?.%F{#00ff9c}.%F{#ff0055})>>%f '
-RPROMPT='%(?..%F{#ff0055}ERR %?%f )%F{#9d8fc0}%*%f'
 
 #  ┌─┐┬  ┬ ┬┌─┐┬┌┐┌┌─┐
 #  ├─┘│  │ ││ ┬││││└─┐
 #  ┴  ┴─┘└─┘└─┘┴┘└┘└─┘
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6f5f96'
-export FZF_DEFAULT_OPTS="--color=bg+:#2a1848,fg+:#fffc58,hl:#00e5ff,hl+:#ff0055,pointer:#ff0055,prompt:#00e5ff,info:#d57bff,marker:#00ff9c,border:#ff0055 --border=sharp"
-export EZA_COLORS="di=1;38;2;0;229;255:ex=1;38;2;0;255;156:ln=38;2;213;123;255:uu=38;2;255;0;85:da=38;2;157;143;192:sn=38;2;255;252;88:sb=38;2;255;252;88"
 source /usr/share/zsh/plugins/fzf-tab-git/fzf-tab.zsh
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
 
-# Command line colors
-ZSH_HIGHLIGHT_STYLES[command]='fg=#00e5ff,bold'
-ZSH_HIGHLIGHT_STYLES[builtin]='fg=#00e5ff,bold'
-ZSH_HIGHLIGHT_STYLES[alias]='fg=#00ff9c,bold'
-ZSH_HIGHLIGHT_STYLES[function]='fg=#00ff9c,bold'
-ZSH_HIGHLIGHT_STYLES[precommand]='fg=#ff0055,bold'
-ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#ff0055,bold'
-ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#ff0055,underline'
-ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#fffc58'
-ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#fffc58'
-ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#d57bff'
-ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#d57bff'
-ZSH_HIGHLIGHT_STYLES[path]='fg=#eeffff,underline'
-HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_FOUND='bg=#2a1848,fg=#fffc58,bold'
-HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_NOT_FOUND='bg=#ff0055,fg=#0b0714,bold'
+
+# Prompt and colors (changes with the rice)
+source ~/.config/zsh/theme.zsh
+# Open terminals pick up a new rice at their next prompt
+zmodload -F zsh/stat b:zstat
+zstat -A _rice_time +mtime ~/.config/zsh/rice.zsh
+_rice_refresh() {
+  local -a now; zstat -A now +mtime ~/.config/zsh/rice.zsh 2>/dev/null || return
+  [[ $now[1] == $_rice_time[1] ]] && return
+  _rice_time=($now); source ~/.config/zsh/theme.zsh; vcs_info
+}
+add-zsh-hook precmd _rice_refresh
 
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down

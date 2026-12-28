@@ -1,0 +1,24 @@
+/* Palette for GTK apps (used by adw-gtk3 and libadwaita) */
+@define-color accent_color #@@cyan@@;
+@define-color accent_bg_color #@@pink@@;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #@@bg@@;
+@define-color window_fg_color #@@fg@@;
+@define-color view_bg_color #@@view@@;
+@define-color view_fg_color #@@fg@@;
+@define-color headerbar_bg_color #@@panel@@;
+@define-color headerbar_fg_color #@@fg@@;
+@define-color headerbar_backdrop_color #@@bg@@;
+@define-color sidebar_bg_color #@@panel@@;
+@define-color sidebar_fg_color #@@fg@@;
+@define-color sidebar_backdrop_color #@@view@@;
+@define-color card_bg_color #@@surface@@;
+@define-color card_fg_color #@@fg@@;
+@define-color popover_bg_color #@@surface@@;
+@define-color popover_fg_color #@@fg@@;
+@define-color dialog_bg_color #@@panel@@;
+@define-color dialog_fg_color #@@fg@@;
+@define-color destructive_bg_color #@@pink@@;
+@define-color warning_color #@@yellow@@;
+@define-color success_color #@@green@@;
+@define-color error_color #@@orange@@;

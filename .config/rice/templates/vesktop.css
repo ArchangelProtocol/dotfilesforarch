@@ -1,0 +1,40 @@
+/**
+ * @name Desktop rice
+ * @description @@title@@, matching the desktop
+ * @author elias
+ */
+:root, .theme-dark, .theme-midnight, .theme-darker, .visual-refresh {
+    --font-primary: "JetBrainsMono Nerd Font Propo", "gg sans", sans-serif !important;
+    --font-display: "JetBrainsMono Nerd Font Propo", "gg sans", sans-serif !important;
+    --background-base-lowest: #@@deep@@ !important;
+    --background-base-lower: #@@bg@@ !important;
+    --background-base-low: #@@panel@@ !important;
+    --background-surface-high: #@@surface@@ !important;
+    --background-surface-higher: #@@surface2@@ !important;
+    --background-surface-highest: #@@panel2@@ !important;
+    --chat-background-default: #@@panel@@ !important;
+    --background-primary: #@@bg@@ !important;
+    --background-secondary: #@@view@@ !important;
+    --background-secondary-alt: #@@panel@@ !important;
+    --background-tertiary: #@@deep@@ !important;
+    --background-floating: #@@panel@@ !important;
+    --channeltextarea-background: #@@surface@@ !important;
+    --modal-background: #@@bg@@ !important;
+    --text-default: #@@fg@@ !important;
+    --text-normal: #@@fg@@ !important;
+    --text-muted: #@@dim@@ !important;
+    --text-link: #@@cyan@@ !important;
+    --header-primary: #@@yellow@@ !important;
+    --channels-default: #@@dim@@ !important;
+    --interactive-normal: #@@soft@@ !important;
+    --interactive-hover: #@@cyan@@ !important;
+    --interactive-active: #@@yellow@@ !important;
+    --brand-500: #@@pink@@ !important;
+    --brand-experiment: #@@pink@@ !important;
+    --border-subtle: #@@panel2@@ !important;
+    --border-normal: #@@line@@ !important;
+    --scrollbar-thin-thumb: #@@pink@@ !important;
+    --scrollbar-auto-thumb: #@@pink@@ !important;
+    --scrollbar-auto-track: #@@bg@@ !important;
+}
+::selection { background: #@@pink@@; color: #@@bg@@; }

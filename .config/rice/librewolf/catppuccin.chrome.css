@@ -1,0 +1,16 @@
+
+/* ---- Catppuccin: tabs and toolbar ---- */
+:root, #navigator-toolbox, #browser, panel, menupopup {
+  --tab-border-radius: 12px !important;
+  --toolbarbutton-border-radius: 12px !important;
+  --urlbar-border-radius: 20px !important;
+  --urlbar-background-border-radius: 20px !important;
+  --urlbar-inner-border-radius: 16px !important;
+  --panel-border-radius: 12px !important;
+  --popup-border-radius: 12px !important;
+}
+/* Quiet: soft selected tab, no divider under the toolbar */
+.tabbrowser-tab[selected] .tab-background { background-color: #@@panel2@@ !important; }
+.tabbrowser-tab[selected] .tab-label { color: #@@violet@@ !important; }
+#navigator-toolbox { border-bottom: 0 !important; font-family: sans-serif !important; }
+:root, #navigator-toolbox, #browser { --chrome-content-separator-color: transparent !important; }

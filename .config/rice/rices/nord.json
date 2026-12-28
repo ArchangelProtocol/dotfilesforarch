@@ -1,0 +1,59 @@
+{
+  "title": "Nord",
+  "wallpaper": "~/.config/rice/wallpapers/nord.jpg",
+  "colors": {
+    "bg": "#242933",
+    "panel": "#2e3440",
+    "panel2": "#434c5e",
+    "fg": "#eceff4",
+    "dim": "#a3adbf",
+    "pink": "#bf616a",
+    "cyan": "#88c0d0",
+    "yellow": "#ebcb8b",
+    "violet": "#b48ead",
+    "green": "#a3be8c",
+    "orange": "#d08770",
+    "teal": "#8fbcbb",
+    "sky": "#81a1c1",
+    "lilac": "#b48ead"
+  },
+  "style": {
+    "radius": 6,
+    "radius_small": 4,
+    "gaps_in": 5,
+    "gaps_out": 10,
+    "border": 2,
+    "edge": 2,
+    "bar_line": 2,
+    "glow": "00",
+    "corner": 2
+  },
+  "text": {
+    "launcher": "APPS",
+    "search": "Search...",
+    "greeting": "WELCOME BACK",
+    "lock_prompt": "Password",
+    "lock_fail": "Wrong password"
+  },
+  "terminal": {
+    "background": "#2e3440",
+    "ansi": [
+      "#434c5e",
+      "#bf616a",
+      "#a3be8c",
+      "#ebcb8b",
+      "#81a1c1",
+      "#b48ead",
+      "#8fbcbb",
+      "#eceff4",
+      "#a3adbf",
+      "#d08770",
+      "#a3be8c",
+      "#ebcb8b",
+      "#88c0d0",
+      "#b48ead",
+      "#88c0d0",
+      "#ffffff"
+    ]
+  }
+}

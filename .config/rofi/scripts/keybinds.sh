@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Shortcut cheat sheet (Super+F1)
-rofi -dmenu -i -p KEYBINDS -theme "$HOME/.config/rofi/cyberpunk/menu.rasi" \
-    -theme-str 'window { width: 760px; } listview { lines: 16; }' >/dev/null <<'EOF'
+rofi -dmenu -i -p KEYBINDS -theme "$HOME/.config/rofi/theme/menu.rasi" \
+    -theme-str 'window { width: 760px; } listview { lines: 17; }' >/dev/null <<'EOF'
 Super + Return            Terminal
 Super + Space (or D)      App launcher
 Super + E                 Files
@@ -23,6 +23,8 @@ Super + Shift + S         Send window to scratchpad
 Super + Tab               Window switcher
 Super + C                 Clipboard history
 Super + Shift + C         Color picker
+Super + T                 Switch rice
+Super + Shift + W         Wallpaper for this rice
 Super + N                 Show last notification
 Super + Shift + N         Dismiss notifications
 Super + Escape            System monitor
